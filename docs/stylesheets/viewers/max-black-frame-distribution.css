@@ -1,0 +1,15 @@
+.mbf-root { max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+.mbf-root .vw-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; font-size: .8rem; }
+.mbf-stage { height: 350px; display: flex; align-items: center; justify-content: center; background: var(--md-code-bg-color); border-radius: 6px; }
+.mbf-board { position: relative; display: grid; gap: 0; }
+.mbf-cell { border: 1px solid #888; background: #f4f4f4; padding: 0; margin: 0; cursor: pointer; }
+.mbf-cell.mbf-on { background: #222; }
+.mbf-cell:focus-visible { outline: 3px solid var(--md-accent-fg-color); outline-offset: -3px; }
+.mbf-outline { position: absolute; box-sizing: border-box; border: 4px solid #e0a020; pointer-events: none; }
+.mbf-root .vw-hint { min-height: 2.6em; max-width: 440px; font-size: .75rem; line-height: 1.3em; color: var(--md-default-fg-color); }
+.mbf-root .vw-controls { display: flex; flex-direction: column; gap: 6px; }
+.mbf-root .vw-row { display: flex; gap: 6px; align-items: center; max-width: 440px; }
+.mbf-root .vw-btn { font: inherit; font-size: .75rem; padding: 4px 10px; border: 1px solid var(--md-default-fg-color); background: var(--md-default-bg-color); color: var(--md-default-fg-color); border-radius: 4px; cursor: pointer; }
+.mbf-root .vw-btn:focus-visible { outline: 2px solid var(--md-accent-fg-color); }
+.mbf-n { min-width: 4em; text-align: center; font-size: .8rem; }
+@media (max-width: 420px) { .mbf-stage { height: 280px; } }

@@ -1,0 +1,17 @@
+.zl-viewer { max-width: 600px; }
+.zl-viewer .vw-stats { white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums; }
+.zl-viewer .vw-stage { width: 100%; min-height: 160px; background: var(--md-code-bg-color); border-radius: 6px; }
+.zl-viewer .vw-hint { min-height: 2.8em; max-width: 440px; font-size: .85em; }
+.zl-viewer .vw-row { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; margin: 4px 0; max-width: 440px; }
+.zl-lab { min-width: 7.5em; text-align: center; font-size: .85em; }
+.zl-svg { display: block; margin: 0 auto; }
+.zl-edge { stroke: var(--md-default-fg-color--light, var(--md-default-fg-color)); stroke-width: 2; }
+.zl-node circle { fill: var(--md-default-bg-color); stroke: var(--md-default-fg-color); stroke-width: 2; cursor: pointer; }
+.zl-node.zl-hl circle { fill: var(--md-accent-fg-color); }
+.zl-node:focus { outline: none; }
+.zl-node:focus circle { stroke: var(--md-accent-fg-color); stroke-width: 4; }
+.zl-z, .zl-s { text-anchor: middle; font-weight: bold; font-size: 14px; pointer-events: none; }
+.zl-z { fill: #b00020; }
+.zl-s { fill: #1565c0; }
+.dm-zl-viewer .zl-node circle { cursor: default; }
+.dm-zl-no { stroke: #b00020; stroke-width: 3; stroke-dasharray: 4 3; fill: none; }

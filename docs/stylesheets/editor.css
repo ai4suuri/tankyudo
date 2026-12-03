@@ -1,0 +1,33 @@
+/* In-page editor of the draft build (javascripts/editor.js). Not shipped in the public build. */
+#pe-toggle[aria-pressed="true"] { color: var(--md-accent-fg-color); }
+
+.pe-on .pe-block { border-radius: 4px; cursor: text; outline: 1px dashed transparent; outline-offset: 4px; }
+.pe-on .pe-block:hover { outline-color: var(--md-default-fg-color--lighter); }
+.pe-on .pe-block.pe-changed { outline: 2px solid var(--md-accent-fg-color--transparent); background: var(--md-accent-fg-color--transparent); }
+.pe-on .pe-block.pe-empty::before { content: attr(data-pe-empty); color: var(--md-default-fg-color--light); font-size: .7rem; }
+.pe-block.pe-open { outline: none; cursor: auto; }
+
+.pe-area {
+  box-sizing: border-box; width: 100%; min-height: 3em; padding: .6em .7em; resize: vertical;
+  font-family: var(--md-code-font-family); font-size: .75rem; line-height: 1.6;
+  color: var(--md-default-fg-color); background: var(--md-code-bg-color);
+  border: 1px solid var(--md-accent-fg-color); border-radius: 4px;
+}
+.pe-row { display: flex; gap: .5em; align-items: center; flex-wrap: wrap; margin: .4em 0 1em; font-size: .7rem; }
+.pe-row .pe-hint { color: var(--md-default-fg-color--light); }
+
+.pe-btn {
+  font: inherit; font-size: .7rem; padding: .35em .9em; border-radius: 4px; cursor: pointer;
+  border: 1px solid var(--md-default-fg-color--lighter); background: var(--md-default-bg-color); color: var(--md-default-fg-color);
+}
+.pe-btn:disabled { opacity: .5; cursor: default; }
+.pe-btn.pe-primary { background: var(--md-primary-fg-color); border-color: var(--md-primary-fg-color); color: var(--md-primary-bg-color); }
+
+.pe-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; gap: .6em; align-items: center; flex-wrap: wrap;
+  padding: .6em 1em; font-size: .7rem; background: var(--md-default-bg-color);
+  border-top: 1px solid var(--md-default-fg-color--lightest); box-shadow: 0 -2px 8px rgba(0, 0, 0, .08);
+}
+.pe-bar .pe-status { flex: 1 1 12em; }
+.pe-on .md-content { padding-bottom: 4rem; }
+

@@ -1,0 +1,19 @@
+.tbx-root { max-width: 600px; margin: 0 auto; font-size: var(--tbx-fs, 15px); }
+.tbx-root .vw-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--md-default-fg-color); }
+.tbx-root .vw-hint { min-height: 2.8em; max-width: 440px; font-size: 0.85em; color: var(--md-default-fg-color--light, var(--md-default-fg-color)); }
+.tbx-root .vw-row { display: flex; gap: 6px; align-items: center; margin: 4px 0; max-width: 440px; }
+.tbx-m { min-width: 4em; text-align: center; }
+.tbx-stage { display: flex; gap: 12px; height: 260px; padding: 10px; box-sizing: border-box;
+  background: var(--md-code-bg-color); border-radius: 6px; }
+.tbx-list { flex: 1 1 55%; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tbx-ins { text-align: left; padding: 6px 8px; border: 1px solid var(--md-default-fg-color--lighter, #8888); border-radius: 4px;
+  background: var(--md-default-bg-color); color: var(--md-default-fg-color); font: inherit; cursor: pointer;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tbx-ins:disabled { cursor: default; opacity: 0.7; }
+.tbx-ins.tbx-cur { border-color: var(--md-accent-fg-color); box-shadow: inset 4px 0 0 var(--md-accent-fg-color); }
+.tbx-boxes { flex: 1 1 45%; display: flex; flex-direction: column; gap: 8px; }
+.tbx-box { flex: 1; border: 2px solid var(--md-default-fg-color--light, #888); border-radius: 6px; padding: 4px 6px; }
+.tbx-bname { font-size: 0.85em; }
+.tbx-st { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
+.tbx-stone { width: 14px; height: 14px; border-radius: 50%; background: #5a5a6a; }
+.tbx-more { font-size: 0.8em; }

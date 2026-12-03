@@ -1,0 +1,53 @@
+# Build the site on every push to main.
+# The built HTML is kept as a downloadable workflow artifact ("site").
+# To publish on GitHub Pages, set Settings > Pages > Source to "GitHub Actions"
+# and the repository variable DEPLOY_PAGES to "true" (Settings > Secrets and variables > Actions).
+# The "site" artifact is the pre-publication build (edit buttons on, for members).
+# Pages always gets a separate PORTAL_STAGE=public build, which has no edit buttons
+# and fails if any edit or source link remains (hooks/stage.py).
+name: build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: mkdocs build --strict
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site/
+      - if: vars.DEPLOY_PAGES == 'true'
+        run: mkdocs build --strict -d public-site
+        env:
+          PORTAL_STAGE: public
+      - if: vars.DEPLOY_PAGES == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public-site/
+
+  deploy:
+    if: ${{ vars.DEPLOY_PAGES == 'true' }}
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,14 @@
+.gc .gc-stage { height: 320px; display: flex; align-items: center; justify-content: center; }
+.gc .gc-board { position: relative; background: var(--md-code-bg-color); }
+.gc .gc-piece { position: absolute; box-sizing: border-box; border: 2px solid var(--md-default-fg-color);
+  background: var(--md-default-bg-color); }
+.gc .gc-piece.gc-good { background: var(--md-accent-fg-color); opacity: .75; }
+.gc .gc-cell { position: absolute; box-sizing: border-box; border: 1px dotted var(--md-default-fg-color--lighter, #8888);
+  background: transparent; padding: 0; cursor: pointer; }
+.gc .gc-cell.gc-v:hover, .gc .gc-cell.gc-v:focus { border-left: 3px solid #d33; outline: none; }
+.gc .gc-cell.gc-h:hover, .gc .gc-cell.gc-h:focus { border-top: 3px solid #d33; outline: none; }
+.gc .vw-stats { white-space: nowrap; overflow: hidden; }
+.gc .vw-swap { display: inline-grid; }
+.gc .vw-swap > span { grid-area: 1 / 1; }
+.gc .vw-swap[data-state="0"] > span:nth-child(2), .gc .vw-swap[data-state="1"] > span:nth-child(1) { visibility: hidden; }
+.gc select { color: var(--md-default-fg-color); background: var(--md-default-bg-color); }

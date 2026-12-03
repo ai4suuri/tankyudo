@@ -1,0 +1,17 @@
+.hm-root { max-width: 600px; margin: 0 auto; }
+.hm-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .8rem; min-height: 1.4em; }
+.hm-stage { padding: 8px 0; overflow: hidden; }
+.hm-grid { display: grid; gap: 2px; justify-content: center; }
+.hm-lab { font-size: .75rem; display: flex; align-items: center; color: var(--md-default-fg-color); }
+.hm-lab.hm-bad { color: var(--md-accent-fg-color); font-weight: 700; }
+.hm-head { font-size: .6rem; text-align: center; color: var(--md-default-fg-color--light, var(--md-default-fg-color)); }
+.hm-head.hm-holh { font-weight: 700; }
+.hm-cell { width: var(--hm-cell); height: var(--hm-cell); padding: 0; border: 1px solid var(--md-default-fg-color--lightest, #8884); background: var(--md-default-bg-color); border-radius: 3px; cursor: pointer; }
+.hm-cell:focus-visible { outline: 2px solid var(--md-accent-fg-color); }
+.hm-cell.hm-on { background: #c0392b; border-color: #c0392b; }
+.hm-cell.hm-hol { background: #777; border-color: #777; cursor: default; }
+.hm-hint { font-size: .75rem; max-width: 440px; margin: 0 auto; min-height: 2.8em; line-height: 1.4em; }
+.hm-root .vw-row { display: flex; gap: 6px; justify-content: center; align-items: center; margin: 4px 0; max-width: 440px; margin-left: auto; margin-right: auto; }
+.hm-val { min-width: 3.2em; text-align: center; font-size: .8rem; }
+.hm-root .vw-swap { display: inline-grid; }
+.hm-root .vw-swap > span { grid-area: 1 / 1; }

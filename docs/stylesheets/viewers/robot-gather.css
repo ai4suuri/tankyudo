@@ -1,0 +1,13 @@
+.rb-viewer { max-width: 600px; margin: 0 auto; color: var(--md-default-fg-color); }
+.rb-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .8rem; min-height: 1.4em; }
+.rb-stage { height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.rb-hint { max-width: 440px; font-size: .72rem; line-height: 1.4; min-height: 2.8em; margin: .3rem auto; }
+.vw-controls .vw-row { display: flex; flex-wrap: nowrap; gap: .3rem; justify-content: center; margin: .25rem 0; max-width: 440px; margin-left: auto; margin-right: auto; }
+.rb-viewer .vw-btn { font: inherit; font-size: .75rem; padding: .2rem .55rem; border: 1px solid var(--md-default-fg-color--lighter, currentColor); background: var(--md-code-bg-color); color: var(--md-default-fg-color); border-radius: 4px; cursor: pointer; }
+.rb-viewer .vw-btn.rb-on { border-color: var(--md-accent-fg-color); color: var(--md-accent-fg-color); }
+.rb-board { display: grid; border: 3px solid #333; background: #333; gap: 1px; }
+.rb-cell { position: relative; border: 0; padding: 0; background: #f4f1e8; display: flex; align-items: center; justify-content: center; font: inherit; }
+.rb-cell.rb-wall { background: #555; }
+.rb-cell.rb-goal { box-shadow: inset 0 0 0 4px #e0a020; }
+.rb-bot { width: 60%; height: 60%; border-radius: 50%; background: #2a6fdb; color: #fff; font-size: .8rem; display: flex; align-items: center; justify-content: center; }
+.rb-word { margin-top: .4rem; font-family: var(--md-code-font-family, monospace); font-size: .85rem; max-width: 300px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

@@ -1,0 +1,15 @@
+.sc-root { max-width: 600px; }
+.sc-root .vw-stats { white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums; }
+.sc-root .vw-hint { min-height: 2.6em; max-width: 440px; font-size: .8rem; }
+.sc-root .vw-row { display: flex; flex-wrap: nowrap; gap: 6px; max-width: 440px; }
+.sc-stage { height: 300px; display: flex; align-items: center; justify-content: center; background: var(--md-code-bg-color); border-radius: 6px; overflow: hidden; }
+.sc-table { border-collapse: separate; border-spacing: 3px; margin: 0 !important; font-size: .8rem; }
+.sc-table th, .sc-table td { width: var(--sc-cell); height: 32px; text-align: center; padding: 0 !important; border: none !important; }
+.sc-part { background: var(--md-default-bg-color); color: var(--md-default-fg-color); border-radius: 4px; }
+.sc-part.sc-freed { background: #777; color: #fff; text-decoration: line-through; }
+.sc-file { cursor: pointer; }
+.sc-file td { background: var(--md-default-bg-color); border-radius: 4px; }
+.sc-file:focus { outline: 2px solid var(--md-accent-fg-color); }
+.sc-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #2a6fb0; }
+.sc-del { opacity: .3; }
+.sc-del .sc-dot { background: #999; }

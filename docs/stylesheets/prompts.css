@@ -1,0 +1,18 @@
+/* The prompts page (docs/prompts/): long prompt texts wrap instead of
+   scrolling sideways, and each block scrolls on its own. */
+.md-typeset .pr-prompt pre > code { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 30rem; }
+
+/* The diagram at the top of the prompts page: what goes into which prompt.
+   Data are rounded boxes, prompts are square boxes with the accent colour. */
+.md-typeset .pr-flow { margin: 1.5em auto; max-width: 25rem; }
+.md-typeset .pr-flow svg { display: block; width: 100%; height: auto; }
+.md-typeset .pr-flow text { dominant-baseline: central; font-size: 12px; fill: var(--md-default-fg-color); }
+.md-typeset .pr-flow .pr-data-t, .md-typeset .pr-flow .pr-proc-t { text-anchor: middle; }
+.md-typeset .pr-flow .pr-data { fill: var(--md-default-bg-color); stroke: var(--md-default-fg-color--light); stroke-width: 1; }
+.md-typeset .pr-flow .pr-proc { fill: var(--md-code-bg-color); stroke: var(--md-accent-fg-color); stroke-width: 1.5; }
+.md-typeset .pr-flow .pr-proc-t { font-weight: 700; }
+.md-typeset .pr-flow .pr-group { fill: none; stroke: var(--md-default-fg-color--lighter); stroke-dasharray: 4 3; }
+.md-typeset .pr-flow .pr-edge { stroke: var(--md-default-fg-color--light); stroke-width: 1.2; }
+.md-typeset .pr-flow .pr-head { fill: var(--md-default-fg-color--light); }
+.md-typeset .pr-flow text.pr-label { font-size: 11px; fill: var(--md-default-fg-color--light); }
+.md-typeset .pr-flow a:hover rect { stroke-width: 2.5; }

@@ -1,0 +1,3 @@
+.dm-hvp-stage { height: 140px; }
+.dm-hvp-dot, .dm-hvp-dot:hover { cursor: default; stroke: var(--md-default-fg-color); stroke-width: 2; }
+.dm-hvp-focus { fill: none; stroke: var(--md-accent-fg-color); stroke-width: 2; stroke-dasharray: 4 3; }

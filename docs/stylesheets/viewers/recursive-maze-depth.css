@@ -1,0 +1,19 @@
+.rm-root { max-width: 600px; }
+.rm-root .vw-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .8rem; }
+.rm-root .vw-hint { min-height: 2.8em; max-width: 440px; font-size: .78rem; }
+.rm-stage { display: flex; flex-direction: column; gap: 6px; padding: 10px; background: var(--md-code-bg-color); border-radius: 6px; min-height: 250px; }
+.rm-wire { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border: 1px dashed var(--md-default-fg-color--lighter, #888); border-radius: 6px; opacity: .55; }
+.rm-wire.rm-cur { opacity: 1; border: 2px solid var(--md-accent-fg-color); }
+.rm-pt { display: inline-block; min-width: 2.6em; text-align: center; padding: 3px 6px; border-radius: 4px; font: inherit; font-size: .8rem;
+  color: var(--md-default-fg-color); background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--light, #888); }
+.rm-box { border-style: dashed; }
+.rm-outer { border-width: 2px; }
+.rm-start { font-style: italic; }
+button.rm-pt { cursor: pointer; }
+button.rm-pt:hover, button.rm-pt:focus { border-color: var(--md-accent-fg-color); outline: none; }
+.rm-dlab { font-size: .8rem; margin-right: 4px; }
+.rm-d.rm-on { border-color: var(--md-accent-fg-color); color: var(--md-accent-fg-color); }
+.rm-root .vw-row { display: flex; gap: 6px; align-items: center; max-width: 440px; flex-wrap: nowrap; margin-top: 4px; }
+.dm-rm-stage .rm-pt { cursor: default; }
+.dm-rm-stage .rm-hl { border-color: var(--md-accent-fg-color); color: var(--md-accent-fg-color); font-weight: bold; }
+.dm-rm-stage .rm-no { text-decoration: line-through; }

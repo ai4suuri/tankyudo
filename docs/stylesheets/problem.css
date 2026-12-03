@@ -1,0 +1,280 @@
+/* One-screen layout of a problem page (javascripts/problem-layout.js).
+   Wide and tall enough windows: the page is fixed to the window and never
+   scrolls; the reading panels on the left scroll on their own when their
+   content is longer, and the viewer takes the rest. Otherwise panels stack. */
+
+.pz-page .md-main__inner { margin-top: 0; }
+.pz-page .md-content__inner { margin: 0 0.8rem; padding-top: 0.5rem; padding-bottom: 0; }
+.pz-page .md-content__inner::before { display: none; }
+.pz-page .md-footer { display: none; }
+/* In the menu drawer the page lists only the problems, not the sections of this page. */
+.pz-page .md-nav--primary .md-nav--secondary, .pz-page .md-nav--primary label[for="__toc"] .md-nav__icon { display: none; }
+.pz-page .md-nav--primary label.md-nav__link[for="__toc"] { pointer-events: none; }
+
+/* The title and the note each take a line of their own, so a longer title in one
+   language does not move the note or the panels below it. */
+.pz-head { display: flex; flex-direction: column; align-items: stretch; gap: 0.2rem; margin-bottom: 0.5rem; }
+.pz-head h1 { margin: 0; font-size: 1.4rem; font-weight: 700; color: var(--md-default-fg-color); }
+.pz-head .pe-block, .pz-head p { margin: 0; }
+.pz-head .admonition { margin: 0; padding: 0.1rem 0.6rem; font-size: 0.62rem; }
+.pz-head .admonition > .admonition-title { display: none; }
+.pz-head .admonition > p { margin: 0.25rem 0; }
+
+.pz-grid { display: grid; gap: 0.6rem; grid-template-columns: 1fr; }
+/* position: relative keeps absolutely positioned parts (KaTeX's MathML) inside the panel. */
+.pz-panel { position: relative; min-width: 0; padding: 0.55rem 0.75rem; border-radius: 4px; background: var(--md-code-bg-color); }
+.pz-panel h2 { margin: 0 0 0.4rem; font-size: 0.8rem; font-weight: 700; color: var(--md-default-fg-color--light); letter-spacing: 0; }
+.pz-panel h2 .headerlink { display: none; }
+.pz-panel p, .pz-panel li { font-size: 0.7rem; line-height: 1.55; }
+.pz-panel p { margin: 0.4em 0; }
+.pz-panel ul { margin: 0.3em 0 0.3em 0.9em; }
+.pz-panel li { margin-bottom: 0.15em; }
+.pz-panel .arithmatex { font-size: 0.72rem; }
+.pz-panel div.arithmatex { margin: 0.4em 0; overflow-x: auto; }
+.pz-panel table:not([class]) { font-size: 0.66rem; }
+.pz-panel .md-typeset__table { margin: 0.3em 0; }
+.pz-panel .pe-block { margin: 0; }
+
+/* The problem itself is a single challenge letter: paper, a double frame with
+   corner marks, and the closing question set apart. It uses the site's font. */
+:root {
+  --pz-paper: #fbf6ea; --pz-ink: #2b2620; --pz-rule: #8a7a5c; --pz-seal: #b8452f;
+  /* What's next?: a sheet of pale green; related information: pale blue. */
+  --pz-q-paper: #eaf4ef; --pz-q-rule: #7ea595; --pz-q-accent: #23735d; --pz-q-card: #fbfefc;
+  --pz-r-paper: #ecf0f8; --pz-r-rule: #8b97bd; --pz-r-accent: #34488c; --pz-r-card: #fbfcff;
+  /* The evaluator's record: pale lavender. */
+  --pz-e-paper: #f3eef7; --pz-e-rule: #a08cb5; --pz-e-accent: #6a3d8f; --pz-e-card: #fdfbff;
+}
+[data-md-color-scheme="slate"] {
+  --pz-paper: #29261f; --pz-ink: #ece4d2; --pz-rule: #a8956d; --pz-seal: #e0705a;
+  --pz-q-paper: #1d2a25; --pz-q-rule: #5f8e7d; --pz-q-accent: #7fd1b5; --pz-q-card: #24342e;
+  --pz-r-paper: #1f2333; --pz-r-rule: #6d79a3; --pz-r-accent: #a7b6ff; --pz-r-card: #272c40;
+  --pz-e-paper: #2a2233; --pz-e-rule: #8a76a3; --pz-e-accent: #cfa8ff; --pz-e-card: #342b40;
+}
+.pz-statement {
+  background: var(--pz-paper); color: var(--pz-ink);
+  border: 1px solid var(--pz-rule); border-radius: 2px; padding: 1.1rem 1.3rem 1rem;
+  outline: 1px solid var(--pz-rule); outline-offset: -6px;
+}
+.pz-statement::before, .pz-statement::after {
+  content: ""; position: absolute; width: 0.9rem; height: 0.9rem; pointer-events: none;
+  border: 2px solid var(--pz-seal);
+}
+.pz-statement::before { top: 9px; left: 9px; border-right: none; border-bottom: none; }
+.pz-statement::after { bottom: 9px; right: 9px; border-left: none; border-top: none; }
+.md-typeset .pz-statement h2 {
+  display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.7rem;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5em; color: var(--pz-seal);
+}
+.md-typeset .pz-statement h2::before, .md-typeset .pz-statement h2::after { content: ""; flex: 1; height: 1px; background: var(--pz-rule); }
+/* letter-spacing leaves space after the last letter; balance it on the left. */
+.md-typeset .pz-statement h2::before { margin-right: 0.5em; }
+.md-typeset .pz-statement .arithmatex { font-size: inherit; }
+.md-typeset .pz-statement p { font-size: 0.84rem; line-height: 1.9; color: var(--pz-ink); }
+.md-typeset .pz-statement p.pz-ask {
+  margin-top: 0.8em; padding-top: 0.7em; border-top: 1px dashed var(--pz-rule);
+  font-size: 0.92rem; font-weight: 700;
+}
+
+/* The problem, the questions and the related information are sheets of one
+   stack, each with its own colour and an ear on top; pressing an ear brings
+   its sheet to the front, and the other two show behind it in their colours.
+   The sheets share one grid cell, so the stack is as tall as its tallest
+   sheet and does not jump when another sheet comes forward. */
+.pz-statement { --pz-sheet: var(--pz-paper); --pz-line: var(--pz-rule); --pz-mark: var(--pz-seal);
+  --pz-b1: var(--pz-q-paper); --pz-b1-line: var(--pz-q-rule); --pz-b2: var(--pz-r-paper); --pz-b2-line: var(--pz-r-rule); }
+.pz-questions { --pz-sheet: var(--pz-q-paper); --pz-line: var(--pz-q-rule); --pz-mark: var(--pz-q-accent);
+  --pz-b1: var(--pz-r-paper); --pz-b1-line: var(--pz-r-rule); --pz-b2: var(--pz-paper); --pz-b2-line: var(--pz-rule); }
+.pz-source { --pz-sheet: var(--pz-r-paper); --pz-line: var(--pz-r-rule); --pz-mark: var(--pz-r-accent);
+  --pz-b1: var(--pz-paper); --pz-b1-line: var(--pz-rule); --pz-b2: var(--pz-q-paper); --pz-b2-line: var(--pz-q-rule); }
+.pz-evaluation { --pz-sheet: var(--pz-e-paper); --pz-line: var(--pz-e-rule); --pz-mark: var(--pz-e-accent);
+  --pz-b1: var(--pz-paper); --pz-b1-line: var(--pz-rule); --pz-b2: var(--pz-q-paper); --pz-b2-line: var(--pz-q-rule); }
+.pz-ear-evaluation { --pz-sheet: var(--pz-e-paper); --pz-line: var(--pz-e-rule); --pz-mark: var(--pz-e-accent); }
+.pz-ear-statement { --pz-sheet: var(--pz-paper); --pz-line: var(--pz-rule); --pz-mark: var(--pz-seal); }
+.pz-ear-questions { --pz-sheet: var(--pz-q-paper); --pz-line: var(--pz-q-rule); --pz-mark: var(--pz-q-accent); }
+.pz-ear-source { --pz-sheet: var(--pz-r-paper); --pz-line: var(--pz-r-rule); --pz-mark: var(--pz-r-accent); }
+
+.pz-folder { min-width: 0; display: flex; flex-direction: column; padding: 0 9px 9px 0; }
+/* The ears stack among themselves only, above the sheets and below the site header. */
+.pz-ears { display: flex; align-items: flex-end; padding-left: 0.7rem; position: relative; z-index: 3; }
+.pz-ear {
+  position: relative; cursor: pointer; font: inherit; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em;
+  margin-right: -0.35rem; padding: 0.3rem 1.1rem 0.25rem; transform: translateY(3px);
+  border: 1px solid var(--pz-line); border-bottom: none; border-radius: 0.6rem 0.6rem 0 0;
+  background: var(--pz-sheet); color: var(--pz-mark); opacity: 0.72; white-space: nowrap;
+  transition: transform 0.15s, opacity 0.15s;
+}
+/* A small dot in the sheet's colour leads each ear. */
+.pz-ear::before { content: ""; display: inline-block; width: 0.42rem; height: 0.42rem; margin-right: 0.4rem; border-radius: 50%; background: var(--pz-mark); vertical-align: 0.06rem; }
+.pz-ear:hover { opacity: 1; transform: translateY(1px); }
+.pz-ear:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: -3px; }
+/* On a phone the three ears share the width without wrapping their labels. */
+@media screen and (max-width: 30em) { .pz-ear { padding-inline: 0.7rem; letter-spacing: 0; } }
+/* The front ear joins its sheet: it covers the sheet's top edge below it. */
+.pz-ear[aria-selected="true"] { z-index: 3; opacity: 1; transform: none; margin-bottom: -1px; padding-bottom: 0.4rem; }
+
+.pz-sheets { position: relative; z-index: 2; display: grid; grid-template: minmax(0, max-content) / minmax(0, 1fr); flex: 0 1 auto; min-height: 0; }
+.pz-sheets > .pz-panel { grid-area: 1 / 1; min-height: 0; overflow: auto; border-radius: 6px;
+  background: var(--pz-sheet); border: 1px solid var(--pz-line);
+  box-shadow: 4px 4px 0 -1px var(--pz-b1), 4px 4px 0 0 var(--pz-b1-line),
+              8px 8px 0 -1px var(--pz-b2), 8px 8px 0 0 var(--pz-b2-line),
+              0 10px 22px -14px rgb(0 0 0 / 0.35); }
+.pz-sheets > .pz-panel[aria-hidden="true"] { visibility: hidden; }
+/* The ear names the sheet; the letter keeps its own heading as part of its design. */
+.pz-sheets > .pz-questions > h2, .pz-sheets > .pz-questions > .pe-block > h2,
+.pz-sheets > .pz-source > h2, .pz-sheets > .pz-source > .pe-block > h2,
+.pz-sheets > .pz-evaluation > h2 { display: none; }
+
+/* What's next?: a deck of small cards turned one at a time, with a large
+   question mark watermarked in the corner of the sheet. */
+.pz-sheets > .pz-questions { padding: 1rem 1.1rem 0.8rem; }
+.pz-sheets > .pz-questions::after {
+  content: "?"; position: absolute; right: 0.7rem; bottom: 0.3rem; pointer-events: none;
+  font-size: 6rem; font-weight: 800; line-height: 1; height: 0.82em; overflow: hidden; color: var(--pz-q-accent); opacity: 0.09;
+}
+.md-typeset .pz-questions ul.pz-deck { list-style: none; margin: 0; padding: 0 6px 6px 0; position: relative; z-index: 1; cursor: pointer; }
+[dir] .md-typeset .pz-deck > li { display: none; margin: 0; padding: 0.8rem 0.9rem 0.8rem 1.1rem; min-height: 4.6rem; font-size: 0.74rem; line-height: 1.7;
+  border-radius: 6px; background: var(--pz-q-card); border: 1px solid var(--pz-q-rule); border-left: 4px solid var(--pz-q-accent);
+  box-shadow: 3px 3px 0 -1px var(--pz-q-card), 3px 3px 0 0 var(--pz-q-rule),
+              6px 6px 0 -1px var(--pz-q-card), 6px 6px 0 0 var(--pz-q-rule); }
+[dir] .md-typeset .pz-deck > li.pz-current { display: block; animation: pz-turn 0.2s ease-out; }
+@keyframes pz-turn { from { opacity: 0; transform: translateX(6px); } }
+.pz-pager { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 0.8rem; margin-top: 0.7rem; font-size: 0.64rem; color: var(--pz-q-accent); font-weight: 700; }
+.pz-where { min-width: 3em; text-align: center; font-variant-numeric: tabular-nums; }
+.pz-flip { cursor: pointer; font: inherit; font-size: 0.9rem; line-height: 1; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  color: var(--pz-q-accent); background: var(--pz-q-card); border: 1px solid var(--pz-q-rule); }
+.pz-flip:hover { color: var(--pz-q-card); background: var(--pz-q-accent); border-color: var(--pz-q-accent); }
+.pz-flip:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 1px; }
+
+/* Related information: each reference a small entry, its title the link. */
+.pz-sheets > .pz-source { padding: 1rem 1.1rem 0.8rem; }
+.md-typeset .pz-source ul { margin: 0; padding: 0; list-style: none; }
+.md-typeset .pz-source ul > li { margin: 0 0 0.55rem; padding: 0.55rem 0.8rem 0.55rem 0.9rem; font-size: 0.68rem; line-height: 1.6;
+  background: var(--pz-r-card); border: 1px solid var(--pz-r-rule); border-left: 4px solid var(--pz-r-accent); border-radius: 6px; }
+.md-typeset .pz-source p { font-size: 0.68rem; }
+.md-typeset .pz-source a { color: var(--pz-r-accent); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.md-typeset .pz-source a:hover { color: var(--md-accent-fg-color); }
+.md-typeset .pz-source a[href^="http"]::after { content: " ↗"; font-size: 0.85em; text-decoration: none; display: inline-block; margin-left: 0.15em; }
+
+/* The evaluator's record: the score, a row of dots per stage, then the
+   reframings and warnings in small print. The sheet takes no part in the
+   height of the stack (contain: size), so it never resizes the other sheets;
+   it scrolls when its content is longer. */
+.pz-sheets > .pz-evaluation { padding: 0.9rem 1.1rem 0.7rem; contain: size; min-height: 15rem; }
+.md-typeset .pz-evaluation p { margin: 0.35em 0; font-size: 0.66rem; line-height: 1.6; }
+.md-typeset .pz-evaluation p.pz-ev-score { display: flex; align-items: baseline; gap: 0.35rem; margin: 0 0 0.5rem; color: var(--pz-e-accent); }
+.pz-ev-total { font-size: 1.9rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.pz-ev-of { font-size: 0.8rem; font-weight: 700; }
+.pz-ev-meta { margin-left: 0.4rem; font-size: 0.62rem; color: var(--md-default-fg-color--light); white-space: nowrap; }
+.md-typeset .pz-evaluation ul.pz-ev-stages { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.25rem 0.9rem;
+  list-style: none; margin: 0 0 0.5rem; padding: 0.5rem 0.7rem; background: var(--pz-e-card); border: 1px solid var(--pz-e-rule); border-radius: 6px; }
+.md-typeset .pz-ev-stages > li { display: flex; align-items: center; gap: 0.45rem; margin: 0; font-size: 0.64rem; line-height: 1.5; white-space: nowrap; }
+.pz-ev-name { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.pz-ev-dots { display: inline-flex; gap: 0.18rem; }
+.pz-ev-dots > i { width: 0.5rem; height: 0.5rem; border-radius: 50%; border: 1px solid var(--pz-e-accent); }
+.pz-ev-dots > i.on { background: var(--pz-e-accent); }
+.pz-ev-num { width: 0.6rem; text-align: right; font-weight: 700; color: var(--pz-e-accent); font-variant-numeric: tabular-nums; }
+.md-typeset .pz-evaluation p.pz-ev-line > b, .md-typeset .pz-ev-warn b { color: var(--pz-e-accent); margin-right: 0.3em; }
+.md-typeset .pz-evaluation ul.pz-ev-warn { margin: 0.2em 0 0.4em; padding: 0; list-style: none; }
+.md-typeset .pz-ev-warn > li { margin: 0 0 0.3rem; padding: 0.3rem 0.6rem; font-size: 0.62rem; line-height: 1.55;
+  background: var(--pz-e-card); border-left: 3px solid var(--pz-e-rule); border-radius: 4px; }
+.md-typeset .pz-evaluation p.pz-ev-note { margin-top: 0.6em; font-size: 0.58rem; color: var(--md-default-fg-color--light); }
+/* The notice under the source of every problem page (hooks/problems.py, NOTICE). */
+.md-typeset p.pz-notice { margin-top: 1em; font-size: 0.62rem; color: var(--md-default-fg-color--light); }
+
+/* The viewer is the centre of the page: it gets no panel background. */
+.pz-viewer { background: none; border: 1px solid var(--md-default-fg-color--lightest); }
+/* The demo and the viewer, when a page has both, are two sheets of a second
+   stack (javascripts/problem-layout.js): plain sheets in the page's colours,
+   the demo in front. Their ears name them, so their headings are hidden. */
+.pz-demo, .pz-viewer, .pz-ear-demo, .pz-ear-viewer { --pz-sheet: var(--md-default-bg-color); --pz-line: var(--md-default-fg-color--lighter); }
+.pz-demo, .pz-ear-demo { --pz-mark: var(--md-accent-fg-color); }
+.pz-viewer, .pz-ear-viewer { --pz-mark: var(--md-primary-fg-color); }
+.pz-demo { background: none; border: 1px solid var(--md-default-fg-color--lightest); }
+.pz-demo > .pe-block:has(.vw), .pz-demo > .vw { flex: 1; min-height: 0; }
+.pz-side { padding-right: 5px; padding-bottom: 5px; }
+.pz-side .pz-sheets { flex: 1; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.pz-side .pz-sheets > .pz-panel { display: flex; flex-direction: column;
+  box-shadow: 4px 4px 0 -1px var(--md-default-bg-color), 4px 4px 0 0 var(--md-default-fg-color--lighter), 0 10px 22px -14px rgb(0 0 0 / 0.35); }
+.pz-side .pz-sheets > .pz-panel > h2, .pz-side .pz-sheets > .pz-panel > .pe-block > h2 { display: none; }
+.pz-side .pz-ears { padding-right: 0.2rem; }
+.pz-side .pz-ears > .pz-download { margin-left: auto; align-self: center; white-space: nowrap; }
+/* On a phone the download takes a line of its own above the ears. */
+@media screen and (max-width: 30em) {
+  .pz-side .pz-ears { flex-wrap: wrap; }
+  .pz-side .pz-ears > .pz-download { order: -1; flex-basis: 100%; margin: 0 0 0.3rem; text-align: right; border: none; padding: 0; text-decoration: underline; }
+}
+/* Download of the viewer alone (javascripts/problem-layout.js); it sits next to
+   the heading, in its line, so it moves nothing. */
+.md-typeset .pz-download { display: inline-block; margin-left: 0.6rem; vertical-align: 0.05rem; font-size: 0.6rem; font-weight: 400; line-height: 1.5;
+  padding: 0 0.5rem; border-radius: 4px; border: 1px solid var(--md-default-fg-color--lighter); color: var(--md-default-fg-color--light); }
+.md-typeset .pz-download:hover, .md-typeset .pz-download:focus-visible { color: var(--md-accent-fg-color); border-color: var(--md-accent-fg-color); }
+
+@media screen and (min-width: 60em) and (min-height: 34em) {
+  html:has(body.pz-page), body.pz-page { overflow: hidden; }
+  .pz-head h1, .pz-head .admonition > p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pz-grid {
+    height: var(--pz-grid-h, calc(100vh - 7rem));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "folder viewer";
+  }
+  .pz-grid.pz-no-viewer { grid-template-columns: 1fr; grid-template-areas: "folder"; }
+  .pz-main { grid-area: folder; min-height: 0; }
+  .pz-side, .pz-grid > .pz-demo { grid-area: viewer; min-height: 0; }
+  .pz-demo { display: flex; flex-direction: column; }
+  .pz-panel { overflow: auto; }
+  /* The letter grows with the window height, up to a comfortable size. */
+  .pz-statement { padding: clamp(1rem, 2.6vh, 1.6rem) clamp(1.3rem, 3vh, 2rem); }
+  .md-typeset .pz-statement h2 { font-size: clamp(0.78rem, 2vh, 0.9rem); margin-bottom: clamp(0.5rem, 1.6vh, 1rem); }
+  .md-typeset .pz-statement p { font-size: clamp(0.8rem, 2.2vh, 1rem); line-height: 1.8; }
+  .md-typeset .pz-statement p.pz-ask { font-size: clamp(0.88rem, 2.45vh, 1.12rem); }
+  .pz-viewer { grid-area: viewer; display: flex; flex-direction: column; }
+  /* When the deck has less room than a card, the card scrolls and the pager stays in view. */
+  .pz-sheets > .pz-questions, .pz-questions > .pe-block:has(.pz-deck) { display: flex; flex-direction: column; }
+  .pz-questions > .pe-block:has(.pz-deck) { flex: 1; min-height: 0; }
+  .md-typeset .pz-questions ul.pz-deck { flex: 0 1 auto; min-height: 0; overflow: auto; }
+  .pz-pager { flex: none; }
+}
+/* Compact tables inside panels. */
+.pz-panel .md-typeset__scrollwrap { margin: 0.3em 0; }
+.md-typeset .pz-panel table:not([class]) { display: table; width: 100%; border: none; }
+.md-typeset .pz-panel table:not([class]) th,
+.md-typeset .pz-panel table:not([class]) td { padding: 0.3em 0.45em; min-width: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.md-typeset .pz-panel table:not([class]) th { font-weight: 700; color: var(--md-default-fg-color--light); }
+
+/* The featured problems on the home page (hooks/problems.py): ten cards in
+   rows of two beside the sidebars, one column on a phone. */
+@media screen and (min-width: 45em) {
+  .md-typeset .grid.cards.pz-featured { grid-template-columns: repeat(2, 1fr); }
+}
+/* The list of problems (hooks/problems.py, javascripts/pager.js): five columns
+   on a wide screen, three on a tablet, one on a phone; the pager shows as many
+   rows as fit the window, and a row of page numbers below. The cards have no
+   image and are a little smaller than on the home page. */
+@media screen and (min-width: 45em) {
+  .md-typeset .grid.cards.pz-list { grid-template-columns: repeat(3, 1fr); }
+}
+@media screen and (min-width: 76.25em) {
+  .md-typeset .grid.cards.pz-list { grid-template-columns: repeat(5, 1fr); }
+}
+.md-typeset .grid.cards.pz-list > ul > li { font-size: 0.68rem; line-height: 1.5; padding: 0.6rem 0.7rem; }
+.md-typeset .grid.cards.pz-list > ul > li > p { margin: 0.4em 0; }
+.md-typeset .grid.cards.pz-list > ul > li > hr { margin: 0.4em 0; }
+.md-typeset .grid.cards.pz-list > ul > li[hidden] { display: none; }
+.md-typeset.pz-list-page { padding-top: 0; }
+.md-typeset.pz-list-page h1 { margin: 0 0 0.5em; font-size: 1.6em; }
+.md-typeset .grid.cards.pz-list { margin-top: 0; }
+.md-typeset .pz-pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; margin: 1em 0 0.5em; }
+.md-typeset .pz-pager button {
+  min-width: 2.2em; padding: 0.3em 0.6em; border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.2rem; background: none; color: var(--md-typeset-a-color); font: inherit; cursor: pointer;
+}
+.md-typeset .pz-pager button[aria-current="page"] { background: var(--md-accent-fg-color--transparent); border-color: var(--md-typeset-a-color); font-weight: 700; }
+.md-typeset .pz-pager button:disabled { color: var(--md-default-fg-color--lighter); cursor: default; }
+/* The still image of the viewer at the top of a card (problems/thumbs/<id>.png),
+   white like the viewer itself in both color schemes. */
+.md-typeset .grid.cards .pz-thumb {
+  display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain;
+  margin: 0 0 0.6em; border-radius: 0.2rem; background: #fff;
+}

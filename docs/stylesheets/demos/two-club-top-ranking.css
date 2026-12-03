@@ -1,0 +1,4 @@
+.dm-tc-stage { height: 220px; }
+.dm-tc-stage .tc-node { cursor: default; }
+.dm-tc-stage .tc-node:hover circle { stroke: var(--md-default-fg-color); stroke-width: 2; }
+.dm-tc-skip { stroke: var(--md-default-fg-color); stroke-width: 2; stroke-dasharray: 5 5; opacity: .6; }

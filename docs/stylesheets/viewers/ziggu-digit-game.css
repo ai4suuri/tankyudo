@@ -1,0 +1,18 @@
+.zg-root { max-width: 600px; }
+.zg-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.zg-stage { height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background: var(--md-code-bg-color); border-radius: 6px; }
+.zg-row { display: flex; gap: 8px; }
+.zg-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.zg-cell { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; font-size: 26px;
+  font-weight: bold; border-radius: 6px; color: #fff; }
+.zg-v0 { background: #34495e; } .zg-v1 { background: #2471a3; } .zg-v2 { background: #1e8449; } .zg-v3 { background: #b03a2e; }
+.zg-arrow { width: 52px; height: 28px; border: 1px solid var(--md-default-fg-color); background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color); border-radius: 4px; cursor: pointer; }
+.zg-arrow:disabled { opacity: .2; cursor: default; }
+.zg-hist { font-family: monospace; font-size: 13px; color: var(--md-default-fg-color); white-space: nowrap; overflow: hidden;
+  max-width: 95%; text-overflow: ellipsis; direction: rtl; }
+.zg-hint { min-height: 2.8em; max-width: 440px; font-size: .8rem; }
+.zg-on { outline: 2px solid var(--md-accent-fg-color); }
+.zg-lab { margin-right: 4px; }
+@media (max-width: 420px) { .zg-cell, .zg-arrow { width: 44px; } }

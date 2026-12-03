@@ -1,0 +1,4 @@
+.dm-tm-stage { height: 260px; }
+.dm-tm-sbtn { display: flex; align-items: center; justify-content: center; cursor: default; }
+.dm-tm-act { background: var(--md-accent-fg-color); color: var(--md-default-bg-color); }
+.dm-tm-bad { outline: 2px dashed var(--md-default-fg-color); }

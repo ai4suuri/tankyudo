@@ -1,0 +1,11 @@
+.sw-root { max-width: 600px; }
+.sw-stage { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; padding: 8px; background: var(--md-code-bg-color); border-radius: 6px; }
+.sw-card { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; aspect-ratio: 3 / 4; padding: 2px; border: 2px solid transparent; border-radius: 4px; background: var(--md-default-bg-color); cursor: pointer; }
+.sw-card:focus-visible { outline: 2px solid var(--md-accent-fg-color); }
+.sw-card.sw-on { border-color: var(--md-accent-fg-color); background: var(--md-default-fg-color--lightest, var(--md-code-bg-color)); }
+.sw-cell { position: relative; border: 1px solid var(--md-default-fg-color--lightest, #ccc); border-radius: 1px; }
+.sw-pt::after, .sw-ci::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border-radius: 50%; }
+.sw-pt::after { width: 40%; height: 40%; min-width: 3px; min-height: 3px; background: var(--md-default-fg-color); }
+.sw-ci::after { width: 70%; height: 70%; box-sizing: border-box; border: 2px solid var(--md-default-fg-color); }
+.sw-k { display: inline-block; min-width: 4.5em; text-align: center; }
+@media (max-width: 480px) { .sw-stage { grid-template-columns: repeat(6, 1fr); } }

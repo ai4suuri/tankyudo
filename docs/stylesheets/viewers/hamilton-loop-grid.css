@@ -1,0 +1,14 @@
+.hc-root { max-width: 600px; margin: 0 auto; }
+.hc-root .vw-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .8rem; min-height: 1.5em; }
+.hc-root .vw-stage { height: 300px; width: 100%; background: var(--md-code-bg-color); border-radius: 6px; }
+.hc-root .vw-hint { font-size: .75rem; min-height: 2.8em; max-width: 440px; line-height: 1.4em; margin: .4em 0; }
+.hc-root .vw-row { display: flex; gap: .4em; align-items: center; flex-wrap: nowrap; margin: .3em 0; max-width: 440px; }
+.hc-root .vw-btn { border: 1px solid var(--md-default-fg-color--light, var(--md-default-fg-color)); background: var(--md-default-bg-color); color: var(--md-default-fg-color); border-radius: 4px; padding: .2em .7em; cursor: pointer; font-size: .8rem; }
+.hc-lab { min-width: 3.6em; text-align: center; font-size: .8rem; }
+.hc-cell { fill: var(--md-default-bg-color); stroke: var(--md-default-fg-color--lighter, #888); }
+.hc-cell.hc-done { fill: #cfe3f7; }
+.hc-hit { fill: transparent; }
+.hc-line { stroke: #999; stroke-width: 2; stroke-dasharray: 3 4; }
+.hc-edge { cursor: pointer; outline: none; }
+.hc-edge:hover .hc-line, .hc-edge:focus .hc-line { stroke: var(--md-accent-fg-color); stroke-width: 3; }
+.hc-edge.hc-on .hc-line { stroke: #1a5fb4; stroke-width: 6; stroke-dasharray: none; stroke-linecap: round; }

@@ -1,0 +1,20 @@
+# 数学たんきゅう堂 / Math Curiosity Shop
+# We ask that the problems on this site not be collected in bulk to produce
+# and publish answers with AI (see the "Requests" section of about/index.html).
+# Crawlers that collect pages for AI training or bulk use are asked not to crawl.
+# Fetches made on a user's request for a single page, and search engines, are not affected.
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Meta-ExternalAgent
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+Disallow: /
+
+User-agent: *
+Allow: /

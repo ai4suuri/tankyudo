@@ -1,0 +1,19 @@
+.ccl-root { max-width: 600px; margin: 0 auto; }
+.ccl-root .vw-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.ccl-stage { height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: var(--md-code-bg-color); border-radius: 8px; }
+.ccl-cards { display: flex; gap: 8px; flex-wrap: nowrap; }
+.ccl-card { width: 46px; height: 62px; border: 2px dashed var(--md-default-fg-color--lighter, var(--md-default-fg-color)); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: bold; opacity: .45; color: var(--md-default-fg-color); }
+.ccl-card.ccl-held { border-style: solid; background: #2e5d8a; color: #fff; opacity: 1; }
+.ccl-card.ccl-drawn { box-shadow: 0 0 0 3px var(--md-accent-fg-color); }
+.ccl-card.ccl-lost { border-color: #c0392b; border-style: solid; background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(192,57,43,.35) 6px 12px); }
+.ccl-msg { min-height: 1.4em; font-size: .85em; color: var(--md-default-fg-color); }
+.ccl-root .vw-hint { max-width: 440px; min-height: 2.8em; font-size: .8em; line-height: 1.4em; }
+.ccl-root .vw-row { max-width: 440px; display: flex; flex-wrap: nowrap; gap: 4px; align-items: center; margin: 4px 0; }
+.ccl-root .vw-btn { padding: 2px 7px; font-size: .8em; border: 1px solid var(--md-default-fg-color--light, var(--md-default-fg-color)); background: var(--md-default-bg-color); color: var(--md-default-fg-color); border-radius: 4px; cursor: pointer; }
+.ccl-root .vw-btn[aria-pressed="true"] { background: var(--md-accent-fg-color); color: var(--md-default-bg-color); }
+.ccl-lab { font-size: .75em; white-space: nowrap; }
+.ccl-root .vw-swap { display: inline-grid; }
+.ccl-root .vw-swap > span { grid-area: 1 / 1; }
+.ccl-root .vw-swap .ccl-b, .ccl-root .vw-swap.ccl-on .ccl-a { visibility: hidden; }
+.ccl-root .vw-swap.ccl-on .ccl-b { visibility: visible; }
+@media (max-width: 420px) { .ccl-card { width: 36px; height: 50px; } .ccl-root .vw-btn { padding: 2px 4px; } }

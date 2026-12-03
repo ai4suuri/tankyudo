@@ -1,0 +1,6 @@
+.dm-cbv-stage { height: 240px; background: var(--md-code-bg-color); border-radius: 6px; overflow: hidden; }
+.dm-cbv-stage .cbv-edge { stroke: var(--md-default-fg-color); stroke-width: 1.5; }
+.dm-cbv-stage .cbv-node { fill: var(--md-default-bg-color); stroke: var(--md-default-fg-color); stroke-width: 1.5; cursor: default; }
+.dm-cbv-stage .cbv-node.cbv-cur { fill: var(--md-accent-fg-color); }
+.dm-cbv-stage .cbv-label { text-anchor: middle; fill: var(--md-default-fg-color); font-family: sans-serif; }
+.dm-cbv-stage .cbv-cur + .cbv-label { fill: #fff; }

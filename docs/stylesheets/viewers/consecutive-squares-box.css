@@ -1,0 +1,13 @@
+.csb .vw-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.csb .vw-hint { min-height: 2.6em; max-width: 440px; font-size: .8rem; line-height: 1.3em; }
+.csb .vw-hint.csb-warn { color: var(--md-accent-fg-color); }
+.csb .vw-row { display: flex; gap: .4rem; align-items: center; flex-wrap: nowrap; max-width: 440px; margin: .25rem 0; }
+.csb-lab { min-width: 4.5em; text-align: center; font-variant-numeric: tabular-nums; }
+.csb-stage { width: 100%; height: 340px; display: flex; justify-content: center; align-items: center; }
+.csb-board { position: relative; background: var(--md-code-bg-color); outline: 2px solid var(--md-default-fg-color); }
+.csb-cell { position: absolute; box-sizing: border-box; border: 1px solid var(--md-default-fg-color--lightest, rgba(128,128,128,.3)); background: transparent; padding: 0; margin: 0; cursor: pointer; }
+.csb-cell:hover, .csb-cell:focus-visible { background: rgba(128,128,128,.25); outline: none; }
+.csb-tile { position: absolute; box-sizing: border-box; background: #2f6fb0; border: 2px solid #12385e; color: #fff; display: flex; align-items: center; justify-content: center; pointer-events: none; font-weight: bold; }
+.dm-csb-bad { background: #b03a2f; border-color: #5e1712; opacity: .8; }
+.dm-csb .csb-cell { cursor: default; }
+.dm-csb .csb-cell:hover { background: transparent; }

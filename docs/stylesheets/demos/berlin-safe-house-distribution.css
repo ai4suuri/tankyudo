@@ -1,0 +1,4 @@
+.dm-bh-stage { height: 240px; }
+.dm-bh-stage .bh-house { cursor: default; }
+.dm-bh-overlap { position: absolute; top: 4px; bottom: 4px; background: color-mix(in srgb, var(--md-accent-fg-color) 18%, transparent);
+  border-left: 2px dashed var(--md-accent-fg-color); border-right: 2px dashed var(--md-accent-fg-color); pointer-events: none; }

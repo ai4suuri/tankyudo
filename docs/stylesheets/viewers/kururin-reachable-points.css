@@ -1,0 +1,10 @@
+.krp-root { max-width: 600px; margin: 0 auto; color: var(--md-default-fg-color); }
+.krp-stats { white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums; padding: 4px 0; }
+.krp-stage { height: 340px; display: flex; justify-content: center; align-items: center;
+  background: var(--md-code-bg-color); border-radius: 4px; }
+.krp-hint { max-width: 440px; min-height: 2.6em; line-height: 1.3em; font-size: .8rem; margin: 6px auto; }
+.krp-controls .vw-row { display: flex; gap: 6px; justify-content: center; margin: 4px 0; max-width: 440px; margin-left: auto; margin-right: auto; }
+.krp-controls .vw-btn { padding: 4px 10px; border: 1px solid var(--md-default-fg-color--lighter, #999);
+  background: var(--md-default-bg-color); color: var(--md-default-fg-color); border-radius: 4px; cursor: pointer; }
+.krp-controls .vw-btn:focus-visible { outline: 2px solid var(--md-accent-fg-color); }
+@media (max-width: 420px) { .krp-stage { height: 260px; } .krp-stats { font-size: .75rem; } }

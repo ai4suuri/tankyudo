@@ -1,0 +1,4 @@
+.dm-cig-stage { width: 100%; height: 280px; background: var(--md-code-bg-color); border-radius: 6px; }
+.dm-cig-stage .cig-node, .dm-cig-stage .cig-node circle { cursor: default; }
+.dm-cig-stage .cig-node text.dm-cig-label { fill: #333; }
+.dm-cig-stage .cig-node.dm-cig-bad circle { stroke: #d00; stroke-width: 4; stroke-dasharray: 4 3; }

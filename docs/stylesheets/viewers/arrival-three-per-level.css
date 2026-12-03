@@ -1,0 +1,16 @@
+.av3-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.av3-stage { width: 100%; max-width: 440px; height: 320px; margin: 0 auto; background: var(--md-code-bg-color); border-radius: 8px; }
+.av3-stage svg { width: 100%; height: 100%; display: block; }
+#arrival-three-per-level-viewer .vw-hint { max-width: 440px; min-height: 2.6em; font-size: .8rem; }
+#arrival-three-per-level-viewer .vw-row { display: flex; gap: .4rem; flex-wrap: nowrap; align-items: center; margin: .3rem 0; }
+#arrival-three-per-level-viewer .vw-btn[aria-pressed="true"] { outline: 2px solid var(--md-accent-fg-color); }
+.av3-lbl { font-size: .8rem; }
+.av3-even { stroke: var(--md-accent-fg-color); stroke-width: 4; }
+.av3-odd { stroke: var(--md-default-fg-color); stroke-width: 1.3; stroke-dasharray: 5 4; opacity: .7; }
+.av3-head { fill: var(--md-default-fg-color); }
+.av3-node, .av3-goal { fill: var(--md-default-bg-color); stroke: var(--md-default-fg-color); stroke-width: 2; }
+.av3-here { fill: var(--md-accent-fg-color); fill-opacity: .35; }
+.av3-room { cursor: pointer; outline: none; }
+.av3-room:focus .av3-node { stroke: var(--md-accent-fg-color); stroke-width: 4; }
+.av3-t { fill: var(--md-default-fg-color); font: bold 15px sans-serif; text-anchor: middle; }
+.av3-c { fill: var(--md-default-fg-color); font: 12px sans-serif; text-anchor: middle; opacity: .8; }

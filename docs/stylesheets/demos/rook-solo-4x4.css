@@ -1,0 +1,4 @@
+.dm-rk-stage { height: 300px; display: flex; align-items: center; justify-content: center; }
+.dm-rk-board .rk-cell { cursor: default; }
+.dm-rk-board .rk-cell.dm-rk-bad { box-shadow: inset 0 0 0 4px #777; background-image: repeating-linear-gradient(45deg, rgba(0,0,0,.18) 0 6px, transparent 6px 12px); }
+@media (max-width: 420px) { .dm-rk-stage { height: 240px; } }

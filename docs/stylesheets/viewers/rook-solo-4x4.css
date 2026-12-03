@@ -1,0 +1,23 @@
+.rk-root { max-width: 600px; margin: 0 auto; }
+.rk-root .vw-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.rk-root .vw-stage, .rk-stage { height: 320px; display: flex; align-items: center; justify-content: center; }
+.rk-root .vw-hint { min-height: 2.8em; max-width: 440px; line-height: 1.4em; font-size: .85em; }
+.rk-root .vw-row { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; margin: 4px 0; max-width: 440px; }
+.rk-root .vw-btn { padding: 3px 10px; border: 1px solid var(--md-default-fg-color--light, var(--md-default-fg-color)); border-radius: 4px; background: var(--md-code-bg-color); color: var(--md-default-fg-color); cursor: pointer; font-size: .8em; }
+.rk-root .vw-btn:disabled { opacity: .4; cursor: default; }
+.rk-root .vw-swap { display: inline-grid; }
+.rk-root .vw-swap > span { grid-area: 1 / 1; text-align: center; }
+.rk-root .vw-swap > span:nth-child(2) { visibility: hidden; }
+.rk-root .vw-swap.rk-alt > span:nth-child(1) { visibility: hidden; }
+.rk-root .vw-swap.rk-alt > span:nth-child(2) { visibility: visible; }
+.rk-k { min-width: 3.5em; text-align: center; font-variant-numeric: tabular-nums; }
+.rk-board { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); border: 2px solid #333; }
+.rk-cell { position: relative; border: 0; margin: 0; padding: 0; background: #e8d8b8; color: #222; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: inherit; }
+.rk-cell.rk-dark { background: #b98f62; }
+.rk-cell:focus-visible { outline: 3px solid var(--md-accent-fg-color); outline-offset: -3px; }
+.rk-cell.rk-sel { box-shadow: inset 0 0 0 4px #1e6fd9; }
+.rk-cell.rk-tgt { box-shadow: inset 0 0 0 4px #d93a1e; }
+.rk-piece { position: relative; line-height: 1; }
+.rk-piece.rk-spent { opacity: .45; }
+.rk-bud { position: absolute; right: -.55em; bottom: -.2em; font-size: .4em; background: #222; color: #fff; border-radius: 50%; width: 1.4em; height: 1.4em; line-height: 1.4em; text-align: center; font-family: sans-serif; }
+@media (max-width: 420px) { .rk-root .vw-btn { padding: 3px 6px; } .rk-root .vw-stage, .rk-stage { height: 260px; } }

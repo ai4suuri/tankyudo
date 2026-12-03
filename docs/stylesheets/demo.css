@@ -1,0 +1,19 @@
+/* Shared look of the demos on problem pages (javascripts/demo.js): the counts,
+   a caption above the stage, the stage and one row of controls, as in the viewers
+   (stylesheets/viewers.css). The caption is set larger than the viewers'
+   hints and keeps room for three lines (five on a phone) whatever it says, so changing frames moves nothing. */
+.dm-stage { flex: 1; min-height: 14rem; width: 100%; border-radius: 1.2rem; background: var(--md-code-bg-color); }
+.md-typeset .dm-caption { margin: 0; flex: none; height: 4.65em; overflow: hidden; padding-left: 0.6rem; border-left: 3px solid var(--md-accent-fg-color);
+  font-size: 0.86rem; font-weight: 600; line-height: 1.55; color: var(--md-default-fg-color); }
+.dm-row { flex: none; flex-wrap: nowrap; }
+.dm-row .vw-btn:not(.vw-swap) { min-width: 1.8rem; }
+.dm-where { min-width: 3.2em; text-align: center; font-variant-numeric: tabular-nums; color: var(--md-default-fg-color--light); }
+.dm-bar { flex: 1; max-width: 10rem; height: 4px; border-radius: 2px; background: var(--md-default-fg-color--lightest); overflow: hidden; }
+.dm-bar > i { display: block; height: 100%; background: var(--md-accent-fg-color); transition: width 0.3s; }
+
+/* On a phone the caption keeps room for five lines. */
+@media screen and (max-width: 30em) { .md-typeset .dm-caption { height: 7.75em; } }
+
+@media screen and (min-width: 60em) and (min-height: 34em) {
+  .dm-stage { min-height: 8rem; }
+}

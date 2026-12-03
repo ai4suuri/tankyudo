@@ -1,0 +1,4 @@
+.dm-tz-new { background: #5b86c9; }
+.dm-tz-full { outline: 2px solid var(--md-accent-fg-color); outline-offset: -2px; }
+.dm-tz-bad { background: #c0392b; opacity: .6; }
+#single-piece-drop-heights-demo .tz-cell { cursor: default; }

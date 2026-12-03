@@ -1,0 +1,12 @@
+#bottle-swap-mastermind-viewer, #bottle-swap-mastermind-demo { max-width: 600px; margin: 0 auto; }
+#bottle-swap-mastermind-viewer .vw-stats { white-space: nowrap; overflow: hidden; font-size: .8rem; min-height: 1.5em; }
+#bottle-swap-mastermind-viewer .vw-hint { font-size: .75rem; min-height: 3em; max-width: 440px; }
+#bottle-swap-mastermind-viewer .vw-row { display: flex; gap: 6px; align-items: center; margin: 4px 0; max-width: 440px; }
+.bsm-stage { height: 300px; overflow: hidden; background: var(--md-code-bg-color); border-radius: 6px; padding: 4px 8px; box-sizing: border-box; }
+.bsm-row { display: flex; align-items: center; gap: 6px; height: 30px; }
+.bsm-lab { width: 2.6em; font-size: .75rem; color: var(--md-default-fg-color); }
+.bsm-bottle { width: 24px; height: 24px; border-radius: 6px 6px 4px 4px; color: #000; font-size: .7rem; font-weight: bold; display: inline-flex; align-items: center; justify-content: center; }
+.bsm-n { min-width: 3.5em; text-align: center; }
+.bsm-swaps .vw-btn { padding: 2px 6px; }
+.dm-bsm-bad { outline: 3px dashed #e53935; }
+.dm-bsm-mark { color: var(--md-accent-fg-color); font-size: .75rem; margin-left: 8px; }

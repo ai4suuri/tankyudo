@@ -1,0 +1,15 @@
+.cbv { max-width: 600px; }
+.cbv .vw-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.cbv-stage { height: 260px; background: var(--md-code-bg-color); border-radius: 6px; overflow: hidden; }
+.cbv .vw-hint { min-height: 2.8em; max-width: 440px; font-size: .8rem; line-height: 1.4em; }
+.cbv .vw-row { display: flex; flex-wrap: nowrap; gap: 6px; margin: 4px 0; max-width: 440px; }
+.cbv .vw-btn { font-size: .75rem; padding: 4px 8px; border: 1px solid var(--md-default-fg-color--light, var(--md-default-fg-color)); background: var(--md-default-bg-color); color: var(--md-default-fg-color); border-radius: 4px; cursor: pointer; white-space: nowrap; }
+.cbv .vw-btn[aria-pressed="true"] { border-color: var(--md-accent-fg-color); color: var(--md-accent-fg-color); font-weight: bold; }
+.cbv .vw-btn:disabled { opacity: .4; cursor: default; }
+.cbv .vw-btn:focus-visible { outline: 2px solid var(--md-accent-fg-color); }
+.cbv-edge { stroke: var(--md-default-fg-color); stroke-width: 1.5; }
+.cbv-node { fill: var(--md-default-bg-color); stroke: var(--md-default-fg-color); stroke-width: 1.5; }
+.cbv-node.cbv-new { stroke-dasharray: 3 2; }
+.cbv-node.cbv-cur { fill: var(--md-accent-fg-color); }
+.cbv-label { text-anchor: middle; fill: var(--md-default-fg-color); font-family: sans-serif; }
+.cbv-cur + .cbv-label { fill: #fff; }

@@ -1,0 +1,11 @@
+.slv { max-width: 600px; }
+.slv .vw-stats { white-space: nowrap; overflow: hidden; }
+.slv .vw-hint { min-height: 2.8em; max-width: 440px; }
+.slv-stage { height: 90px; display: flex; align-items: center; justify-content: center; background: var(--md-code-bg-color); }
+.slv-board { display: flex; height: 48px; }
+.slv-cell { height: 48px; border: 1px solid var(--md-default-fg-color); background: var(--md-default-bg-color); color: var(--md-default-fg-color); padding: 0; font-size: 0.7rem; cursor: pointer; }
+.slv-cell:focus { outline: 2px solid var(--md-accent-fg-color); }
+.slv-used.slv-c1 { background: #2a6fb0; color: #fff; }
+.slv-used.slv-c0 { background: #b05a2a; color: #fff; }
+.slv .vw-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.slv .vw-btn.slv-on { outline: 2px solid var(--md-accent-fg-color); }

@@ -1,0 +1,36 @@
+/* Shared look of the interactive viewers on problem pages (javascripts/viewers/*.js).
+   The viewer fills the viewer panel: counts on top, the stage in the middle,
+   controls below. Only the stage carries saturated colours.
+   Nothing the viewer shows may move or resize the parts around it, and the
+   Japanese and English pages lay out the same: the counts stay on one line, the
+   hint keeps room for two lines whatever it says, each row of controls is a line
+   of its own, and a button whose label changes (vw-swap) is as wide as its
+   longest label. A row wraps only if it is too long for the viewer, which a
+   viewer should avoid by keeping its rows short. */
+.vw { display: flex; flex-direction: column; gap: 0.4rem; height: 100%; min-height: 0; }
+.pz-viewer > .pe-block:has(.vw), .pz-viewer > .vw { flex: 1; min-height: 0; }
+
+.vw-stats { display: flex; align-items: baseline; gap: 1.1rem; flex-wrap: nowrap; white-space: nowrap; overflow: hidden; font-size: 0.7rem; color: var(--md-default-fg-color--light); }
+.vw-stat strong { font-size: 1.3rem; line-height: 1; margin-left: 0.25rem; color: var(--md-default-fg-color); font-variant-numeric: tabular-nums; }
+.vw-stage { flex: 1; min-height: 14rem; width: 100%; display: block; border-radius: 1.2rem; background: var(--md-code-bg-color); }
+
+.md-typeset .vw-hint { margin: 0; font-size: 0.66rem; line-height: 1.5; height: 3em; flex: none; overflow: hidden; color: var(--md-default-fg-color--light); }
+
+.vw-controls { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; flex: none; }
+.vw-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.4rem; font-size: 0.66rem; }
+.vw-label { font-weight: 700; margin-right: 0.1rem; }
+.vw-btn {
+  cursor: pointer; font: inherit; font-size: 0.66rem; white-space: nowrap; padding: 0.2rem 0.6rem; border-radius: 4px;
+  color: var(--md-default-fg-color); background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--lighter);
+}
+.vw-btn:hover:not(:disabled) { border-color: var(--md-accent-fg-color); }
+.vw-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.vw-btn[aria-pressed="true"] { color: var(--md-default-bg-color); background: var(--md-default-fg-color); border-color: var(--md-default-fg-color); }
+.vw-btn.vw-swap { display: inline-grid; }
+.vw-swap > span { grid-area: 1 / 1; }
+.vw-swap > span:not(.on) { visibility: hidden; }
+.vw-btn:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 1px; }
+
+@media screen and (min-width: 60em) and (min-height: 34em) {
+  .vw-stage { min-height: 8rem; }
+}

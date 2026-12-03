@@ -1,0 +1,4 @@
+.dm-rm-stage { min-height: 230px; }
+.dm-rm-stage .rm-pt { cursor: default; }
+.dm-rm-stage .rm-hl { border-color: var(--md-accent-fg-color); color: var(--md-accent-fg-color); font-weight: bold; }
+.dm-rm-stage .rm-no { text-decoration: line-through; }

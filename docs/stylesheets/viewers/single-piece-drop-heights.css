@@ -1,0 +1,15 @@
+.tz-root { max-width: 600px; margin: 0 auto; }
+.tz-stage { height: 320px; display: flex; align-items: center; justify-content: center; background: var(--md-code-bg-color); border-radius: 6px; overflow: hidden; }
+.tz-board { display: grid; gap: 1px; }
+.tz-cell { background: var(--md-default-bg-color); border: 1px solid color-mix(in srgb, var(--md-default-fg-color) 20%, transparent); box-sizing: border-box; }
+.tz-sky { background: transparent; border-color: transparent; }
+.tz-ghost { background: color-mix(in srgb, var(--md-accent-fg-color) 40%, transparent); border: 1px dashed var(--md-accent-fg-color); }
+.tz-top { border-top: 2px solid var(--md-default-fg-color); }
+.tz-fill { background: #3a5a8c; border-color: #22385a; }
+.tz-lab { display: inline-block; min-width: 4.5em; text-align: center; }
+.tz-root .vw-stats { white-space: nowrap; }
+.tz-root .vw-hint { min-height: 2.8em; max-width: 440px; }
+.tz-root .vw-row { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; margin: 4px 0; }
+.tz-root .vw-btn[aria-pressed="true"] { outline: 2px solid var(--md-accent-fg-color); }
+.tz-root .vw-swap { display: inline-grid; }
+.tz-root .vw-swap > span { grid-area: 1 / 1; }

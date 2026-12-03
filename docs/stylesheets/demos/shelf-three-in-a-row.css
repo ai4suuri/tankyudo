@@ -1,0 +1,3 @@
+.dm-stv-stage { height: 200px; }
+.dm-stv-stage .stv-cell { cursor: default; }
+.dm-stv-bad::before { content: "×"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #ff6b6b; font-size: 28px; font-weight: bold; z-index: 1; }

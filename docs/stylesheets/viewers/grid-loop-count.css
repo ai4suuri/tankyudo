@@ -1,0 +1,15 @@
+.gl-root { max-width: 600px; margin: 0 auto; }
+.gl-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.gl-stage { width: 100%; height: 340px; background: var(--md-code-bg-color); border-radius: 6px; position: relative; overflow: hidden; }
+.gl-svg { display: block; }
+.gl-hint { min-height: 2.8em; max-width: 440px; font-size: .8rem; line-height: 1.4; margin: .4em 0; }
+.gl-root .vw-row { display: flex; gap: .4em; align-items: center; flex-wrap: nowrap; margin: .25em 0; max-width: 440px; }
+.gl-lbl { margin-left: .4em; }
+.gl-size { margin-left: .6em; font-variant-numeric: tabular-nums; }
+.gl-hit { stroke: transparent; stroke-linecap: round; }
+.gl-line { stroke: var(--md-default-fg-color--lightest); stroke-width: 2; stroke-dasharray: 4 4; stroke-linecap: round; }
+.gl-edge { cursor: pointer; outline: none; }
+.gl-edge:hover .gl-line, .gl-edge:focus .gl-line { stroke: var(--md-accent-fg-color); stroke-dasharray: none; }
+.gl-on .gl-line { stroke: var(--md-default-fg-color); stroke-width: 6; stroke-dasharray: none; }
+.gl-done .gl-on .gl-line { stroke: var(--md-accent-fg-color); }
+.gl-dot { fill: var(--md-default-fg-color); }

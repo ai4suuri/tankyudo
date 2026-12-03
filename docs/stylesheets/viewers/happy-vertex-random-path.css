@@ -1,0 +1,14 @@
+.hvp-root { max-width: 600px; margin: 0 auto; }
+.hvp-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .72rem; color: var(--md-default-fg-color); }
+.hvp-stage { width: 100%; height: 120px; background: var(--md-code-bg-color); border-radius: 6px; margin: .4rem 0; }
+.hvp-svg { display: block; }
+.hvp-edge { stroke: var(--md-default-fg-color); stroke-width: 2; }
+.hvp-dot { stroke: var(--md-default-fg-color); stroke-width: 2; }
+.hvp-free { fill: var(--md-default-bg-color); cursor: pointer; }
+.hvp-free:hover, .hvp-free:focus { stroke: var(--md-accent-fg-color); stroke-width: 3; outline: none; }
+.hvp-red { fill: #d33a3a; }
+.hvp-blue { fill: #2f6fd6; }
+.hvp-ring { fill: none; stroke: #e0a000; stroke-width: 3; }
+.hvp-label { fill: var(--md-default-fg-color); font-size: 12px; text-anchor: middle; }
+.hvp-hint { min-height: 2.6em; max-width: 440px; font-size: .72rem; line-height: 1.3em; }
+.hvp-root .vw-row { display: flex; gap: .4rem; flex-wrap: nowrap; max-width: 440px; margin: .3rem 0; }

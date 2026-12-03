@@ -1,0 +1,4 @@
+.dm-mrs-stage { height: 300px; }
+.dm-mrs-stage .mrs-coin { cursor: default; }
+.dm-mrs-hl { outline: 3px solid var(--md-accent-fg-color); outline-offset: 2px; border-radius: 4px; }
+.dm-mrs-lock { opacity: .4; }

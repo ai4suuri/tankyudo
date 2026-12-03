@@ -1,0 +1,15 @@
+.cld { max-width: 600px; display: flex; flex-direction: column; gap: 6px; }
+.cld .vw-stats { white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums; }
+.cld .vw-stage { height: 300px; background: var(--md-code-bg-color); border-radius: 6px; }
+.cld .vw-stage canvas { display: block; }
+.cld .vw-hint { min-height: 2.6em; max-width: 440px; font-size: .8rem; }
+.cld .vw-row { display: flex; gap: 6px; align-items: center; max-width: 440px; margin-bottom: 4px; }
+.cld .vw-btn { padding: 4px 10px; border: 1px solid var(--md-default-fg-color); border-radius: 4px;
+  background: var(--md-default-bg-color); color: var(--md-default-fg-color); cursor: pointer; }
+.cld .vw-btn:focus-visible { outline: 2px solid var(--md-accent-fg-color); }
+.cld .cld-h { min-width: 4em; text-align: center; }
+.cld .vw-swap { display: inline-grid; }
+.cld .vw-swap > span { grid-area: 1 / 1; }
+.cld .vw-swap[data-on="0"] > span:last-child, .cld .vw-swap[data-on="1"] > span:first-child { visibility: hidden; }
+.dm-cld-stage { height: 300px; background: var(--md-code-bg-color); border-radius: 6px; }
+.dm-cld-stage canvas { display: block; }

@@ -1,0 +1,44 @@
+{#- Material's edit/view buttons, plus prompt buttons for pages with `prompt:` front matter. -#}
+{#- In the draft build, pages prepared by hooks/editor.py get the in-page editor instead of the GitHub link. -#}
+{% if page.meta and page.meta.portal_edit %}
+  <button type="button" class="md-content__button md-icon" id="pe-toggle"
+     title="{{ 'Edit this page here' if config.theme.language == 'en' else 'このページをここで編集' }}">
+    {% include ".icons/material/pencil-outline.svg" %}
+  </button>
+  <script type="application/json" id="pe-data">{{ page.meta.portal_edit }}</script>
+{% elif page.edit_url %}
+{#- Copied from Material 9.7.7 partials/actions.html -#}
+  {% if "content.action.edit" in features %}
+    <a href="{{ page.edit_url }}" title="{{ lang.t('action.edit') }}" class="md-content__button md-icon" rel="edit">
+      {% set icon = config.theme.icon.edit or "material/file-edit-outline" %}
+      {% include ".icons/" ~ icon ~ ".svg" %}
+    </a>
+  {% endif %}
+  {% if "content.action.view" in features %}
+    {% if "/blob/" in page.edit_url %}
+      {% set part = "blob" %}
+    {% else %}
+      {% set part = "edit" %}
+    {% endif %}
+    <a href="{{ page.edit_url | replace(part, 'raw') }}" title="{{ lang.t('action.view') }}" class="md-content__button md-icon">
+      {% set icon = config.theme.icon.view or "material/file-eye-outline" %}
+      {% include ".icons/" ~ icon ~ ".svg" %}
+    </a>
+  {% endif %}
+{% endif %}
+{% if page.meta and page.meta.prompt_text %}
+  {% set en = config.theme.language == "en" %}
+  {% set what = ('the rules of “' ~ page.meta.prompt_section ~ '”' if en else '「' ~ page.meta.prompt_section ~ '」の決まり')
+       if page.meta.prompt_section else ('the rules on this page' if en else 'このページの決まり') %}
+  <a href="data:text/markdown;charset=utf-8,{{ page.meta.prompt_text | urlencode }}"
+     download="{{ page.meta.prompt }}" class="md-content__button md-icon"
+     title="{{ ('Save ' ~ what ~ ' as an instruction file for your AI (.md, Japanese)') if en else (what ~ 'を、AI に読ませる指示文のファイル（.md）として保存') }}">
+    {% include ".icons/material/download.svg" %}
+  </a>
+  <button type="button" class="md-content__button md-icon prompt-copy"
+     data-clipboard-target="#prompt-text"
+     title="{{ ('Copy ' ~ what ~ ' as an instruction for your AI (Japanese)') if en else (what ~ 'を、AI への指示文としてコピー') }}">
+    {% include ".icons/material/robot-outline.svg" %}
+  </button>
+  <div id="prompt-text" hidden>{{ page.meta.prompt_text | e }}</div>
+{% endif %}

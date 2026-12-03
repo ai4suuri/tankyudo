@@ -1,0 +1,13 @@
+.eqt-stage { min-height: 300px; padding: 8px; background: var(--md-code-bg-color); border-radius: 6px; }
+.eqt-cards { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; max-width: 440px; margin: 0 auto 10px; }
+.eqt-card { font: inherit; font-weight: bold; padding: 4px 0; border: 2px solid var(--md-default-fg-color--light, var(--md-default-fg-color)); border-radius: 6px;
+  background: var(--md-default-bg-color); color: var(--md-default-fg-color); cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+.eqt-card small { font-size: .65em; font-weight: normal; }
+.eqt-card.eqt-used { border-color: var(--md-accent-fg-color); }
+.eqt-card:focus-visible, .eqt-gbtn:focus-visible { outline: 2px solid var(--md-accent-fg-color); }
+.eqt-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 6px; max-width: 440px; margin: 0 auto; }
+.eqt-group { padding: 4px 6px; border: 1px solid var(--md-default-fg-color--lighter, var(--md-default-fg-color)); border-radius: 4px; font-size: .8em;
+  display: flex; gap: 4px; align-items: center; color: var(--md-default-fg-color); }
+.eqt-group span { margin-left: auto; }
+.eqt-group.eqt-on, .eqt-gbtn.eqt-on { border-color: var(--md-accent-fg-color); outline: 1px solid var(--md-accent-fg-color); }
+.eqt-root .vw-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

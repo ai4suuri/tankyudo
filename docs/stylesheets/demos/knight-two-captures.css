@@ -1,0 +1,4 @@
+.dm-kt-stage { height: 260px; }
+.dm-kt-stage .kt-cell { cursor: default; display: flex; align-items: center; justify-content: center; }
+.dm-kt-stage .kt-cell.dm-kt-x { box-shadow: inset 0 0 0 4px #c62828; }
+.dm-kt-stage .kt-cell.dm-kt-x::before { content: "×"; position: absolute; left: 3px; top: 1px; font-size: .5em; color: #c62828; font-weight: bold; }

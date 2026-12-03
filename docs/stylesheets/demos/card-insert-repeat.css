@@ -1,0 +1,3 @@
+.dm-cir-stage { height: 220px; justify-content: center; }
+.dm-cir-stage .cir-card { cursor: default; }
+.dm-cir-pos { display: flex; justify-content: center; gap: 6px; font-size: 0.75rem; text-align: center; color: var(--md-default-fg-color); }

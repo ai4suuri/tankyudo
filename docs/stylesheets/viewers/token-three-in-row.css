@@ -1,0 +1,17 @@
+.ttg-root { max-width: 600px; margin: 0 auto; color: var(--md-default-fg-color); }
+.ttg-root .vw-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .8rem; height: 1.6em; }
+.ttg-stage { height: 300px; display: flex; align-items: center; justify-content: center; background: var(--md-code-bg-color); border-radius: 6px; }
+.ttg-root .vw-hint { font-size: .75rem; line-height: 1.4; height: 2.8em; overflow: hidden; max-width: 440px; margin: .3em auto; }
+.ttg-root .vw-row { display: flex; flex-wrap: nowrap; gap: .3em; align-items: center; justify-content: center; margin: .25em 0; }
+.ttg-root .vw-btn { font: inherit; font-size: .75rem; padding: .25em .6em; border: 1px solid var(--md-default-fg-color--lighter, var(--md-default-fg-color)); border-radius: 4px; background: var(--md-default-bg-color); color: var(--md-default-fg-color); cursor: pointer; }
+.ttg-root .vw-btn.ttg-on { border-color: var(--md-accent-fg-color); color: var(--md-accent-fg-color); font-weight: bold; }
+.ttg-lab { font-size: .75rem; }
+.ttg-board { display: grid; gap: 3px; background: #555; padding: 3px; border-radius: 4px; }
+.ttg-cell { background: #eee; border: none; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.ttg-cell:focus-visible { outline: 3px solid var(--md-accent-fg-color); }
+.ttg-cell.ttg-sel { background: #ffe58a; }
+.ttg-tok { width: 64%; height: 64%; border-radius: 50%; }
+.ttg-red { background: #d33; }
+.ttg-blue { background: #2a5bd7; }
+.dm-ttg-cell { cursor: default; }
+.dm-ttg-bad { background: #f3b0b0; }

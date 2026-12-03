@@ -1,0 +1,11 @@
+.bx-stage { display: flex; gap: 8px; height: 220px; padding: 8px; box-sizing: border-box;
+  background: var(--md-code-bg-color); border-radius: 6px; }
+.bx-box { flex: 1; min-width: 0; display: flex; flex-direction: column; border: 2px solid var(--md-default-fg-color--lighter, var(--md-default-fg-color));
+  border-radius: 6px; padding: 4px; background: var(--md-default-bg-color); }
+.bx-box.bx-act { border-color: var(--md-accent-fg-color); }
+.bx-name, .bx-count { text-align: center; font-size: .8rem; color: var(--md-default-fg-color); white-space: nowrap; }
+.bx-count { font-weight: bold; font-size: 1rem; }
+.bx-pile { flex: 1; display: flex; flex-wrap: wrap-reverse; align-content: flex-start; gap: 3px; padding: 4px; overflow: hidden; }
+.bx-stone { display: inline-block; border-radius: 50%; background: var(--md-default-fg-color); }
+.bx-val { display: inline-block; min-width: 3.2em; text-align: center; font-variant-numeric: tabular-nums; }
+.bx-root .vw-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -1,0 +1,15 @@
+.rhb { max-width: 600px; color: var(--md-default-fg-color); }
+.rhb .vw-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .8rem; }
+.rhb-stage { background: var(--md-code-bg-color); padding: 8px; border-radius: 6px; height: 330px; overflow: hidden; box-sizing: border-box; }
+.rhb-deck { display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; height: 280px; overflow: hidden; }
+.rhb-card { display: flex; border: 2px solid var(--md-default-fg-color--lighter, #888); background: var(--md-default-bg-color); color: var(--md-default-fg-color); border-radius: 4px; padding: 2px; cursor: pointer; opacity: .45; }
+.rhb-card.rhb-s1 { opacity: 1; }
+.rhb-card.rhb-s2 { opacity: 1; border-color: var(--md-accent-fg-color); box-shadow: 0 0 0 2px var(--md-accent-fg-color); }
+.rhb-card:focus-visible { outline: 2px solid var(--md-accent-fg-color); }
+.rhb-cell, .dm-rhb .rhb-cell { width: var(--rhb-cw, 22px); height: var(--rhb-cw, 22px); line-height: var(--rhb-cw, 22px); text-align: center; border-right: 1px dashed var(--md-default-fg-color--lightest, #ccc); font-size: .8rem; }
+.rhb-cell:last-child { border-right: 0; }
+.rhb-sum { display: flex; gap: 8px; height: 28px; align-items: center; font-size: .8rem; white-space: nowrap; }
+.rhb-pos { padding: 0 4px; border-radius: 3px; min-width: 40px; }
+.rhb-bad { outline: 2px solid var(--md-accent-fg-color); }
+.rhb .vw-hint { min-height: 2.6em; max-width: 440px; font-size: .75rem; }
+.rhb .vw-row { display: flex; gap: 6px; margin-top: 4px; max-width: 440px; }

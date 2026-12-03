@@ -1,0 +1,5 @@
+.dm-mrc-stage { padding-top: 40px; }
+.dm-mrc-slot, .dm-mrc-tbtn { cursor: default !important; display: inline-flex; align-items: center; box-sizing: border-box; }
+.dm-mrc-tbtn { opacity: 1; }
+.dm-mrc-tbtn.mrc-used { opacity: .25; }
+.dm-mrc-bad { background: repeating-linear-gradient(45deg, #d0342c 0 3px, #2f62c9 3px 6px) !important; outline: 3px solid var(--md-accent-fg-color); }

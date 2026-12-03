@@ -1,0 +1,7 @@
+#stone-box-in-out-viewer .vw-stats { white-space: nowrap; overflow: hidden; color: var(--md-default-fg-color); }
+#stone-box-in-out-viewer .sbx-stage { height: 220px; width: 100%; max-width: 600px; background: var(--md-code-bg-color); border-radius: 6px; overflow: hidden; }
+#stone-box-in-out-viewer .vw-hint { min-height: 2.8em; max-width: 440px; font-size: .8rem; }
+#stone-box-in-out-viewer .vw-row { display: flex; flex-wrap: nowrap; gap: 4px; margin: 4px 0; max-width: 440px; }
+#stone-box-in-out-viewer .sbx-lab { margin-right: 8px; font-size: .8rem; }
+#stone-box-in-out-viewer .vw-btn { font-size: .75rem; padding: 2px 8px; border: 1px solid var(--md-default-fg-color); background: var(--md-default-bg-color); color: var(--md-default-fg-color); border-radius: 4px; cursor: pointer; }
+#stone-box-in-out-viewer .vw-btn:focus { outline: 2px solid var(--md-accent-fg-color); }

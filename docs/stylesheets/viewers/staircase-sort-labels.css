@@ -1,0 +1,16 @@
+.sl-root { max-width: 600px; margin: 0 auto; }
+.sl-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .8rem; min-height: 1.4em; }
+.sl-stage { position: relative; height: 340px; display: flex; align-items: center; justify-content: center; background: var(--md-code-bg-color); border-radius: 6px; }
+.sl-hint { font-size: .75rem; min-height: 2.8em; max-width: 440px; margin: .3rem auto; color: var(--md-default-fg-color--light, var(--md-default-fg-color)); }
+.sl-root .vw-controls .vw-row { display: flex; gap: .4rem; justify-content: center; flex-wrap: nowrap; max-width: 440px; margin: 0 auto; }
+.sl-root .vw-btn { font: inherit; font-size: .75rem; padding: .25rem .6rem; border: 1px solid var(--md-default-fg-color--lighter, var(--md-default-fg-color)); background: var(--md-default-bg-color); color: var(--md-default-fg-color); border-radius: 4px; cursor: pointer; }
+.sl-box { position: relative; }
+.sl-cell, .sl-lab { position: absolute; margin: 2px; box-sizing: border-box; border-radius: 4px; font: inherit; font-weight: 600; cursor: pointer; padding: 0; }
+.sl-cell { background: #fdfaf2; color: #222; border: 2px solid #555; }
+.sl-cell.sl-bad { background: #f6c6c0; border-color: #c0392b; }
+.sl-lab { border: none; color: #fff; }
+.sl-a { background: #2e6db4; }
+.sl-d { background: #b4642e; }
+.sl-cell:focus-visible, .sl-lab:focus-visible, .sl-root .vw-btn:focus-visible { outline: 3px solid var(--md-accent-fg-color); }
+.dm-sl-root .sl-cell, .dm-sl-root .sl-lab { cursor: default; }
+.dm-sl-hl { box-shadow: 0 0 0 3px #e0b000; }

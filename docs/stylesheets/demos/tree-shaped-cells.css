@@ -1,0 +1,5 @@
+.dm-tsc-stage { height: 300px; display: flex; align-items: center; justify-content: center; background: var(--md-code-bg-color); border-radius: 6px; }
+.dm-tsc-stage .tsc-cell { cursor: default; }
+.dm-tsc-stage .tsc-cell:hover { outline: none; }
+.dm-tsc-new { box-shadow: inset 0 0 0 3px var(--md-accent-fg-color); }
+.dm-tsc-bad { stroke: #ff9800; stroke-width: 6; }

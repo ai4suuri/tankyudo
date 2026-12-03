@@ -1,0 +1,12 @@
+.tgn-root .vw-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tgn-stage { min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: var(--md-code-bg-color); border-radius: 6px; padding: 10px; }
+.tgn-row { display: flex; align-items: center; }
+.tgn-cell { display: flex; align-items: center; justify-content: center; border: 2px solid var(--md-default-fg-color); background: var(--md-default-bg-color); color: var(--md-default-fg-color); font-weight: bold; box-sizing: border-box; }
+.tgn-cell.tgn-hit { background: var(--md-accent-fg-color); color: var(--md-default-bg-color); }
+.tgn-gap { border: none; background: transparent; cursor: pointer; position: relative; padding: 0; }
+.tgn-gap::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; transform: translateX(-50%); background: var(--md-default-fg-color); }
+.tgn-gap.tgn-joined::after { top: 45%; bottom: 45%; width: 100%; left: 0; transform: none; }
+.tgn-gap:focus-visible { outline: 2px solid var(--md-accent-fg-color); }
+.tgn-labels { min-height: 3em; font-size: 0.85em; text-align: center; color: var(--md-default-fg-color); }
+.tgn-pat { margin-left: 8px; font-size: 0.85em; }
+.tgn-root .vw-hint { max-width: 440px; font-size: 0.8em; min-height: 2.6em; }

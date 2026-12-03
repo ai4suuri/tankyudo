@@ -1,0 +1,4 @@
+.dm-zl-viewer { width: 100%; min-height: 160px; background: var(--md-code-bg-color); border-radius: 6px; }
+.dm-zl-viewer .zl-node circle { cursor: default; }
+.dm-zl-viewer .zl-node:hover circle { stroke-width: 2; }
+.dm-zl-no { stroke: #b00020; stroke-width: 3; stroke-dasharray: 4 3; fill: none; }

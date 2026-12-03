@@ -1,0 +1,19 @@
+.cig-root { max-width: 600px; margin: 0 auto; }
+.cig-root .vw-stats { white-space: nowrap; overflow: hidden; font-weight: 600; min-height: 1.5em; }
+.cig-root .cig-stage { width: 100%; height: 300px; background: var(--md-code-bg-color); border-radius: 6px; }
+.cig-root .vw-hint { min-height: 2.8em; max-width: 440px; font-size: .8rem; line-height: 1.4em; margin: .4em 0; }
+.cig-root .vw-row { display: flex; gap: .5em; align-items: center; margin: .3em 0; max-width: 440px; flex-wrap: nowrap; }
+.cig-root .vw-btn { border: 1px solid var(--md-default-fg-color--light, var(--md-default-fg-color)); background: var(--md-default-bg-color); color: var(--md-default-fg-color); border-radius: 4px; padding: .2em .7em; cursor: pointer; font-size: .8rem; }
+.cig-root .vw-btn:focus-visible { outline: 2px solid var(--md-accent-fg-color); }
+.cig-root .vw-swap { display: inline-grid; }
+.cig-root .vw-swap > span { grid-area: 1 / 1; }
+.cig-root .cig-n { min-width: 5em; text-align: center; font-size: .8rem; }
+.cig-edge { stroke: #888; stroke-width: 3; }
+.cig-node circle { fill: #f4f4f4; stroke: #555; stroke-width: 2; }
+.cig-node[role="button"] { cursor: pointer; }
+.cig-node[role="button"]:hover circle, .cig-node:focus circle { stroke: #e08a00; stroke-width: 4; outline: none; }
+.cig-node:focus { outline: none; }
+.cig-node.cig-painted circle { fill: #9ad0a0; }
+.cig-node.cig-a circle { fill: #2f6fd6; }
+.cig-node.cig-b circle { fill: #d6452f; }
+.cig-node text { fill: #fff; font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }

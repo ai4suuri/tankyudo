@@ -1,0 +1,4 @@
+.dm-spl-stage { width: 100%; height: 250px; background: var(--md-code-bg-color); border-radius: 6px; overflow: hidden; }
+.dm-spl-stage svg { display: block; }
+.dm-spl-node { cursor: default; pointer-events: none; }
+.dm-spl-total { font-weight: bold; fill: var(--md-accent-fg-color); }

@@ -1,0 +1,12 @@
+#elo-two-players-rounding-viewer, #elo-two-players-rounding-demo { max-width: 600px; }
+#elo-two-players-rounding-viewer .vw-stats { white-space: nowrap; overflow: hidden; font-size: .8rem; }
+#elo-two-players-rounding-viewer .vw-hint { min-height: 2.8em; font-size: .75rem; max-width: 440px; }
+#elo-two-players-rounding-viewer .vw-row { display: flex; gap: .5rem; margin: .3rem 0; }
+#elo-two-players-rounding-viewer .vw-btn { padding: .3rem .8rem; border: 1px solid var(--md-default-fg-color); background: var(--md-default-bg-color); color: var(--md-default-fg-color); border-radius: 4px; cursor: pointer; }
+#elo-two-players-rounding-viewer .vw-btn:focus { outline: 2px solid var(--md-accent-fg-color); }
+.elv-stage { position: relative; height: 140px; background: var(--md-code-bg-color); border-radius: 6px; overflow: hidden; }
+.elv-line { position: absolute; left: 20px; right: 20px; top: 70px; border-top: 2px solid var(--md-default-fg-color); }
+.elv-tick { position: absolute; top: 80px; transform: translateX(-50%); font-size: .7rem; color: var(--md-default-fg-color); }
+.elv-dot { position: absolute; top: 52px; width: 36px; height: 36px; margin-left: -18px; border-radius: 50%; color: #fff; font-weight: bold; display: flex; align-items: center; justify-content: center; transition: left .3s; }
+.elv-a { background: #1565c0; top: 30px; }
+.elv-b { background: #c62828; top: 74px; }

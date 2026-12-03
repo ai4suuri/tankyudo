@@ -1,0 +1,2 @@
+.dm-oel-stage { cursor: default; }
+.dm-oel-stage .oel-chip.dm-oel-cut { text-decoration: line-through; outline: 2px dashed var(--md-accent-fg-color); }

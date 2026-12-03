@@ -1,0 +1,6 @@
+.dm-tgn-stage { gap: 4px; min-height: 260px; }
+.dm-tgn-lab { font-size: 0.8em; min-height: 1.3em; color: var(--md-default-fg-color); }
+.dm-tgn-row .tgn-cell { cursor: default; }
+.dm-tgn-done { background: var(--md-code-bg-color); }
+.dm-tgn-todo { opacity: 0.45; }
+.dm-tgn-empty { border-style: dashed; opacity: 0.5; }

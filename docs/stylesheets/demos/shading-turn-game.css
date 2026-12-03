@@ -1,0 +1,4 @@
+.dm-stg-stage .dm-stg-cell { cursor: default; display: flex; align-items: center; justify-content: center; font-size: 1.6em; font-weight: bold; }
+.dm-stg-stage .dm-stg-cell:hover { outline: none; }
+.dm-stg-stage .dm-stg-new { outline: 3px solid var(--md-accent-fg-color); }
+.dm-stg-stage .dm-stg-bad { background: #f2c4c4; color: #b00020; outline: 3px solid #b00020; }

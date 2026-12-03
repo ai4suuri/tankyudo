@@ -1,0 +1,4 @@
+.dm-cte .cte-cell, .dm-cte .cte-ok:hover { cursor: default; }
+.dm-cte .cte-ok:hover { background: #c98a3c; }
+.dm-cte-taken { opacity: .2; }
+.dm-cte-bad { border-color: #d33 !important; box-shadow: 0 0 6px #d33; }

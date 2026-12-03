@@ -1,0 +1,4 @@
+.dm-lot-stage { height: 260px; }
+.dm-lot-node { cursor: default; }
+.lot-table td.dm-lot-on { background: var(--md-accent-fg-color); color: var(--md-default-bg-color); }
+.lot-table td.dm-lot-used { outline: 2px dashed var(--md-accent-fg-color); outline-offset: -2px; }

@@ -1,0 +1,3 @@
+.dm-wst-stage { height: 260px; }
+.dm-wst-node { cursor: default; }
+.dm-wst-node:hover circle { stroke-width: 2.5; }

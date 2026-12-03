@@ -1,0 +1,403 @@
+# Public site of the inquiry-problem catalog (数学たんきゅう堂 / Math Curiosity Shop).
+# Published from https://github.com/ai4suuri/tankyudo to GitHub Pages.
+# Languages: Japanese (default) and English, side-by-side via file suffix
+# (page.ja.md / page.en.md). Add a language by appending to `languages`.
+site_name: 数学たんきゅう堂
+site_description: A catalog of inquiry problems in mathematics and informatics for high-school research projects.
+site_url: https://ai4suuri.github.io/tankyudo/
+
+# Source for the edit buttons shown before publication (PORTAL_STAGE=draft, the default).
+# Update both when the portal moves to its own repository. The public build
+# (PORTAL_STAGE=public) drops them; see hooks/stage.py.
+repo_url: https://github.com/ai4suuri/tankyudo
+edit_uri: edit/main/docs/
+
+# Plain .html URLs so the built site opens directly from disk (file://), no server needed.
+use_directory_urls: false
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: ja
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes # problems/index.md is the page of the 問題一覧 tab
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: {icon: material/brightness-7, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: {icon: material/brightness-4, name: Light mode}
+
+plugins:
+  - search:
+      lang: [ja, en]
+  - offline # search and pages work when site/ is opened as files
+  - tags
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: ja
+          name: 日本語
+          default: true
+          build: true
+        - locale: en
+          name: English
+          build: true
+          site_name: Math Curiosity Shop
+          nav_translations:
+            ホーム: Home
+            問題一覧: Problems
+            このサイトについて: About
+            プロンプト: Prompts
+            関連リンク: Links
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.superfences
+  - pymdownx.details
+
+hooks:
+  - hooks/stage.py
+  - hooks/prompts.py
+  - hooks/editor.py
+  - hooks/translation.py
+  - hooks/problems.py # after editor.py; see its docstring
+  - hooks/viewer_download.py
+
+# editor.* is the in-page editor of the draft build; the public build removes it (hooks/stage.py).
+extra:
+  # The evaluator's sheet on the problem pages (hooks/problems.py); false drops it everywhere.
+  problem_evaluation: true
+
+extra_javascript:
+  - javascripts/katex.js
+  - javascripts/editor.js
+  - javascripts/problem-layout.js # after editor.js
+  - javascripts/pager.js
+  # Viewers of the problem pages; each does nothing on a page without its element.
+  - javascripts/viewers/two-stone-counter-machine.js
+  - javascripts/viewers/swish-random-hand.js
+  - javascripts/viewers/hamilton-loop-grid.js
+  - javascripts/viewers/card-leak-deck.js
+  - javascripts/viewers/tree-gap-notebook.js
+  - javascripts/viewers/stick-line-game.js
+  - javascripts/viewers/holiday-meeting-schedule.js
+  - javascripts/viewers/single-piece-drop-heights.js
+  - javascripts/viewers/matchstick-row-colors.js
+  - javascripts/viewers/arrow-corridor-dimples.js
+  - javascripts/viewers/loop-order-shortest-table.js
+  - javascripts/viewers/shelf-three-in-a-row.js
+  - javascripts/viewers/two-club-top-ranking.js
+  - javascripts/viewers/lamp-gate-maze.js
+  - javascripts/viewers/stone-box-in-out.js
+  - javascripts/viewers/grid-loop-count.js
+  - javascripts/viewers/equal-sum-card-triples.js
+  - javascripts/viewers/minesweeper-mine-count.js
+  - javascripts/viewers/robot-gather.js
+  - javascripts/viewers/shiritori-first-word.js
+  - javascripts/viewers/consecutive-squares-box.js
+  - javascripts/viewers/elo-two-players-rounding.js
+  - javascripts/viewers/snake-photo-count.js
+  - javascripts/viewers/sliding-puzzle-covert-shuffle.js
+  - javascripts/viewers/odd-even-loops.js
+  - javascripts/viewers/square-scoop-ice-cream.js
+  - javascripts/viewers/shelf-cleanup.js
+  - javascripts/viewers/powers-of-two-remainders.js
+  - javascripts/viewers/rook-solo-4x4.js
+  - javascripts/viewers/drink-swap-round-table.js
+  - javascripts/viewers/coin-flip-bst.js
+  - javascripts/viewers/physical-majority-ring-signature.js
+  - javascripts/viewers/colored-block-piles.js
+  - javascripts/viewers/splitter-even-share.js
+  - javascripts/viewers/max-black-frame-distribution.js
+  - javascripts/viewers/random-walk-cave-cover.js
+  - javascripts/viewers/torus-marked-lines.js
+  - javascripts/viewers/bookworm-blank-game.js
+  - javascripts/viewers/berlin-safe-house-distribution.js
+  - javascripts/viewers/careless-sticker-one-loss.js
+  - javascripts/viewers/zero-one-odd-even-sort.js
+  - javascripts/viewers/lozenge-same-color-marks.js
+  - javascripts/viewers/magazine-shelf-rounds.js
+  - javascripts/viewers/guillotine-cut-2x3.js
+  - javascripts/viewers/arrival-three-per-level.js
+  - javascripts/viewers/tiles-one-at-a-time.js
+  - javascripts/viewers/staircase-sort-labels.js
+  - javascripts/viewers/fog-rook-endgame.js
+  - javascripts/viewers/ziggu-digit-game.js
+  - javascripts/viewers/mm-pyramid-any-height.js
+  - javascripts/viewers/happy-vertex-random-path.js
+  - javascripts/viewers/random-hoop-ball-cards.js
+  - javascripts/viewers/coin-stack-rows.js
+  - javascripts/viewers/knight-two-captures.js
+  - javascripts/viewers/weak-search-tree-count.js
+  - javascripts/viewers/kururin-reachable-points.js
+  - javascripts/viewers/twice-grid-walk.js
+  - javascripts/viewers/zombie-ladder.js
+  - javascripts/viewers/circle-train-hops.js
+  - javascripts/viewers/domino-drop-game.js
+  - javascripts/viewers/shakashaka-count.js
+  - javascripts/viewers/card-insert-repeat.js
+  - javascripts/viewers/tree-shaped-cells.js
+  - javascripts/viewers/two-box-stone-program.js
+  - javascripts/viewers/stamp-line-cover.js
+  - javascripts/viewers/rubik-repeat-period.js
+  - javascripts/viewers/bottle-swap-mastermind.js
+  - javascripts/viewers/cycle-interval-game.js
+  - javascripts/viewers/shading-turn-game.js
+  - javascripts/viewers/token-three-in-row.js
+  - javascripts/viewers/ferry-connected-game.js
+  - javascripts/viewers/escape-two-cuts.js
+  - javascripts/viewers/canape-two-ends.js
+  - javascripts/viewers/recursive-maze-depth.js
+  - javascripts/demo.js
+  - javascripts/demos/two-stone-counter-machine.js
+  - javascripts/demos/swish-random-hand.js
+  - javascripts/demos/hamilton-loop-grid.js
+  - javascripts/demos/card-leak-deck.js
+  - javascripts/demos/tree-gap-notebook.js
+  - javascripts/demos/stick-line-game.js
+  - javascripts/demos/holiday-meeting-schedule.js
+  - javascripts/demos/single-piece-drop-heights.js
+  - javascripts/demos/matchstick-row-colors.js
+  - javascripts/demos/arrow-corridor-dimples.js
+  - javascripts/demos/loop-order-shortest-table.js
+  - javascripts/demos/shelf-three-in-a-row.js
+  - javascripts/demos/two-club-top-ranking.js
+  - javascripts/demos/lamp-gate-maze.js
+  - javascripts/demos/stone-box-in-out.js
+  - javascripts/demos/grid-loop-count.js
+  - javascripts/demos/equal-sum-card-triples.js
+  - javascripts/demos/minesweeper-mine-count.js
+  - javascripts/demos/robot-gather.js
+  - javascripts/demos/shiritori-first-word.js
+  - javascripts/demos/consecutive-squares-box.js
+  - javascripts/demos/elo-two-players-rounding.js
+  - javascripts/demos/snake-photo-count.js
+  - javascripts/demos/sliding-puzzle-covert-shuffle.js
+  - javascripts/demos/odd-even-loops.js
+  - javascripts/demos/square-scoop-ice-cream.js
+  - javascripts/demos/shelf-cleanup.js
+  - javascripts/demos/powers-of-two-remainders.js
+  - javascripts/demos/rook-solo-4x4.js
+  - javascripts/demos/drink-swap-round-table.js
+  - javascripts/demos/coin-flip-bst.js
+  - javascripts/demos/physical-majority-ring-signature.js
+  - javascripts/demos/colored-block-piles.js
+  - javascripts/demos/splitter-even-share.js
+  - javascripts/demos/max-black-frame-distribution.js
+  - javascripts/demos/random-walk-cave-cover.js
+  - javascripts/demos/torus-marked-lines.js
+  - javascripts/demos/bookworm-blank-game.js
+  - javascripts/demos/berlin-safe-house-distribution.js
+  - javascripts/demos/careless-sticker-one-loss.js
+  - javascripts/demos/zero-one-odd-even-sort.js
+  - javascripts/demos/lozenge-same-color-marks.js
+  - javascripts/demos/magazine-shelf-rounds.js
+  - javascripts/demos/guillotine-cut-2x3.js
+  - javascripts/demos/arrival-three-per-level.js
+  - javascripts/demos/tiles-one-at-a-time.js
+  - javascripts/demos/staircase-sort-labels.js
+  - javascripts/demos/fog-rook-endgame.js
+  - javascripts/demos/ziggu-digit-game.js
+  - javascripts/demos/mm-pyramid-any-height.js
+  - javascripts/demos/happy-vertex-random-path.js
+  - javascripts/demos/random-hoop-ball-cards.js
+  - javascripts/demos/coin-stack-rows.js
+  - javascripts/demos/knight-two-captures.js
+  - javascripts/demos/weak-search-tree-count.js
+  - javascripts/demos/kururin-reachable-points.js
+  - javascripts/demos/twice-grid-walk.js
+  - javascripts/demos/zombie-ladder.js
+  - javascripts/demos/circle-train-hops.js
+  - javascripts/demos/domino-drop-game.js
+  - javascripts/demos/shakashaka-count.js
+  - javascripts/demos/card-insert-repeat.js
+  - javascripts/demos/tree-shaped-cells.js
+  - javascripts/demos/two-box-stone-program.js
+  - javascripts/demos/stamp-line-cover.js
+  - javascripts/demos/rubik-repeat-period.js
+  - javascripts/demos/bottle-swap-mastermind.js
+  - javascripts/demos/cycle-interval-game.js
+  - javascripts/demos/shading-turn-game.js
+  - javascripts/demos/token-three-in-row.js
+  - javascripts/demos/ferry-connected-game.js
+  - javascripts/demos/escape-two-cuts.js
+  - javascripts/demos/canape-two-ends.js
+  - javascripts/demos/recursive-maze-depth.js
+  - https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js
+  - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js
+  - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js
+extra_css:
+  - stylesheets/editor.css
+  - stylesheets/problem.css
+  - stylesheets/viewers.css
+  - stylesheets/prompts.css
+  - stylesheets/viewers/two-stone-counter-machine.css
+  - stylesheets/viewers/swish-random-hand.css
+  - stylesheets/viewers/hamilton-loop-grid.css
+  - stylesheets/viewers/card-leak-deck.css
+  - stylesheets/viewers/tree-gap-notebook.css
+  - stylesheets/viewers/stick-line-game.css
+  - stylesheets/viewers/holiday-meeting-schedule.css
+  - stylesheets/viewers/single-piece-drop-heights.css
+  - stylesheets/viewers/matchstick-row-colors.css
+  - stylesheets/viewers/arrow-corridor-dimples.css
+  - stylesheets/viewers/loop-order-shortest-table.css
+  - stylesheets/viewers/shelf-three-in-a-row.css
+  - stylesheets/viewers/two-club-top-ranking.css
+  - stylesheets/viewers/lamp-gate-maze.css
+  - stylesheets/viewers/stone-box-in-out.css
+  - stylesheets/viewers/grid-loop-count.css
+  - stylesheets/viewers/equal-sum-card-triples.css
+  - stylesheets/viewers/minesweeper-mine-count.css
+  - stylesheets/viewers/robot-gather.css
+  - stylesheets/viewers/shiritori-first-word.css
+  - stylesheets/viewers/consecutive-squares-box.css
+  - stylesheets/viewers/elo-two-players-rounding.css
+  - stylesheets/viewers/snake-photo-count.css
+  - stylesheets/viewers/sliding-puzzle-covert-shuffle.css
+  - stylesheets/viewers/odd-even-loops.css
+  - stylesheets/viewers/square-scoop-ice-cream.css
+  - stylesheets/viewers/shelf-cleanup.css
+  - stylesheets/viewers/powers-of-two-remainders.css
+  - stylesheets/viewers/rook-solo-4x4.css
+  - stylesheets/viewers/drink-swap-round-table.css
+  - stylesheets/viewers/coin-flip-bst.css
+  - stylesheets/viewers/physical-majority-ring-signature.css
+  - stylesheets/viewers/colored-block-piles.css
+  - stylesheets/viewers/splitter-even-share.css
+  - stylesheets/viewers/max-black-frame-distribution.css
+  - stylesheets/viewers/random-walk-cave-cover.css
+  - stylesheets/viewers/torus-marked-lines.css
+  - stylesheets/viewers/bookworm-blank-game.css
+  - stylesheets/viewers/berlin-safe-house-distribution.css
+  - stylesheets/viewers/careless-sticker-one-loss.css
+  - stylesheets/viewers/zero-one-odd-even-sort.css
+  - stylesheets/viewers/lozenge-same-color-marks.css
+  - stylesheets/viewers/magazine-shelf-rounds.css
+  - stylesheets/viewers/guillotine-cut-2x3.css
+  - stylesheets/viewers/arrival-three-per-level.css
+  - stylesheets/viewers/tiles-one-at-a-time.css
+  - stylesheets/viewers/staircase-sort-labels.css
+  - stylesheets/viewers/fog-rook-endgame.css
+  - stylesheets/viewers/ziggu-digit-game.css
+  - stylesheets/viewers/mm-pyramid-any-height.css
+  - stylesheets/viewers/happy-vertex-random-path.css
+  - stylesheets/viewers/random-hoop-ball-cards.css
+  - stylesheets/viewers/coin-stack-rows.css
+  - stylesheets/viewers/knight-two-captures.css
+  - stylesheets/viewers/weak-search-tree-count.css
+  - stylesheets/viewers/kururin-reachable-points.css
+  - stylesheets/viewers/twice-grid-walk.css
+  - stylesheets/viewers/zombie-ladder.css
+  - stylesheets/viewers/circle-train-hops.css
+  - stylesheets/viewers/domino-drop-game.css
+  - stylesheets/viewers/shakashaka-count.css
+  - stylesheets/viewers/card-insert-repeat.css
+  - stylesheets/viewers/tree-shaped-cells.css
+  - stylesheets/viewers/two-box-stone-program.css
+  - stylesheets/viewers/stamp-line-cover.css
+  - stylesheets/viewers/rubik-repeat-period.css
+  - stylesheets/viewers/bottle-swap-mastermind.css
+  - stylesheets/viewers/cycle-interval-game.css
+  - stylesheets/viewers/shading-turn-game.css
+  - stylesheets/viewers/token-three-in-row.css
+  - stylesheets/viewers/ferry-connected-game.css
+  - stylesheets/viewers/escape-two-cuts.css
+  - stylesheets/viewers/canape-two-ends.css
+  - stylesheets/viewers/recursive-maze-depth.css
+  - stylesheets/demo.css
+  - stylesheets/demos/two-stone-counter-machine.css
+  - stylesheets/demos/swish-random-hand.css
+  - stylesheets/demos/hamilton-loop-grid.css
+  - stylesheets/demos/card-leak-deck.css
+  - stylesheets/demos/tree-gap-notebook.css
+  - stylesheets/demos/stick-line-game.css
+  - stylesheets/demos/holiday-meeting-schedule.css
+  - stylesheets/demos/single-piece-drop-heights.css
+  - stylesheets/demos/matchstick-row-colors.css
+  - stylesheets/demos/arrow-corridor-dimples.css
+  - stylesheets/demos/loop-order-shortest-table.css
+  - stylesheets/demos/shelf-three-in-a-row.css
+  - stylesheets/demos/two-club-top-ranking.css
+  - stylesheets/demos/lamp-gate-maze.css
+  - stylesheets/demos/stone-box-in-out.css
+  - stylesheets/demos/grid-loop-count.css
+  - stylesheets/demos/equal-sum-card-triples.css
+  - stylesheets/demos/minesweeper-mine-count.css
+  - stylesheets/demos/robot-gather.css
+  - stylesheets/demos/shiritori-first-word.css
+  - stylesheets/demos/consecutive-squares-box.css
+  - stylesheets/demos/elo-two-players-rounding.css
+  - stylesheets/demos/snake-photo-count.css
+  - stylesheets/demos/sliding-puzzle-covert-shuffle.css
+  - stylesheets/demos/odd-even-loops.css
+  - stylesheets/demos/shelf-cleanup.css
+  - stylesheets/demos/powers-of-two-remainders.css
+  - stylesheets/demos/rook-solo-4x4.css
+  - stylesheets/demos/drink-swap-round-table.css
+  - stylesheets/demos/coin-flip-bst.css
+  - stylesheets/demos/physical-majority-ring-signature.css
+  - stylesheets/demos/colored-block-piles.css
+  - stylesheets/demos/splitter-even-share.css
+  - stylesheets/demos/max-black-frame-distribution.css
+  - stylesheets/demos/random-walk-cave-cover.css
+  - stylesheets/demos/torus-marked-lines.css
+  - stylesheets/demos/bookworm-blank-game.css
+  - stylesheets/demos/berlin-safe-house-distribution.css
+  - stylesheets/demos/careless-sticker-one-loss.css
+  - stylesheets/demos/zero-one-odd-even-sort.css
+  - stylesheets/demos/lozenge-same-color-marks.css
+  - stylesheets/demos/magazine-shelf-rounds.css
+  - stylesheets/demos/guillotine-cut-2x3.css
+  - stylesheets/demos/arrival-three-per-level.css
+  - stylesheets/demos/tiles-one-at-a-time.css
+  - stylesheets/demos/staircase-sort-labels.css
+  - stylesheets/demos/fog-rook-endgame.css
+  - stylesheets/demos/ziggu-digit-game.css
+  - stylesheets/demos/mm-pyramid-any-height.css
+  - stylesheets/demos/happy-vertex-random-path.css
+  - stylesheets/demos/random-hoop-ball-cards.css
+  - stylesheets/demos/knight-two-captures.css
+  - stylesheets/demos/weak-search-tree-count.css
+  - stylesheets/demos/kururin-reachable-points.css
+  - stylesheets/demos/twice-grid-walk.css
+  - stylesheets/demos/zombie-ladder.css
+  - stylesheets/demos/circle-train-hops.css
+  - stylesheets/demos/domino-drop-game.css
+  - stylesheets/demos/card-insert-repeat.css
+  - stylesheets/demos/tree-shaped-cells.css
+  - stylesheets/demos/two-box-stone-program.css
+  - stylesheets/demos/rubik-repeat-period.css
+  - stylesheets/demos/cycle-interval-game.css
+  - stylesheets/demos/shading-turn-game.css
+  - stylesheets/demos/token-three-in-row.css
+  - stylesheets/demos/ferry-connected-game.css
+  - stylesheets/demos/escape-two-cuts.css
+  - stylesheets/demos/canape-two-ends.css
+  - stylesheets/demos/recursive-maze-depth.css
+  - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css
+
+nav:
+  - ホーム: index.md
+  # One page per item (docs/<item>/index.*.md), read top to bottom; the home page lists the same items.
+  - このサイトについて: about/index.md
+  - プロンプト: prompts/index.md
+  - 関連リンク: links/index.md

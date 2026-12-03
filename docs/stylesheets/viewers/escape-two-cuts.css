@@ -1,0 +1,15 @@
+.nm-root { max-width: 600px; }
+.nm-root .vw-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nm-stage { width: 100%; height: 300px; background: var(--md-code-bg-color); border-radius: 6px; }
+.nm-hint { min-height: 2.8em; max-width: 440px; }
+.nm-root .vw-row { max-width: 440px; display: flex; gap: .4em; margin-top: .3em; }
+.nm-svg { display: block; }
+.nm-edge { stroke: var(--md-default-fg-color); stroke-width: 3; }
+.nm-gone { stroke-dasharray: 4 5; opacity: .25; }
+.nm-hit { stroke: transparent; stroke-width: 16; cursor: pointer; }
+.nm-hit:hover, .nm-hit:focus { stroke: var(--md-accent-fg-color); stroke-opacity: .35; outline: none; }
+.nm-node { fill: var(--md-default-bg-color); stroke: var(--md-default-fg-color); stroke-width: 2; }
+.nm-exit { fill: #c0392b; stroke: #7b1f16; }
+.nm-fug { fill: #111; stroke: #111; }
+.nm-can { stroke: var(--md-accent-fg-color); stroke-width: 4; cursor: pointer; }
+.nm-can:focus { outline: none; stroke-width: 6; }

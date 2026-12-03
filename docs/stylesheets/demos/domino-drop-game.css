@@ -1,0 +1,2 @@
+#domino-drop-game-demo .vw-stage { height: 260px; display: flex; align-items: center; justify-content: center; }
+#domino-drop-game-demo .dg-cell { cursor: default; }

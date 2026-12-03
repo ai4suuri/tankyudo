@@ -1,0 +1,5 @@
+.dm-rkv-stage { height: 100%; min-height: 200px; display: flex; align-items: center; justify-content: center; background: #222; border-radius: 6px; cursor: default; }
+.dm-rkv-stage .rkv-net { position: relative; }
+.dm-rkv-stage .rkv-c { position: absolute; border-radius: 2px; }
+.dm-rkv-stage .rkv-f0 { background: #f5f5f5; } .dm-rkv-stage .rkv-f1 { background: #ff8c00; } .dm-rkv-stage .rkv-f2 { background: #2e9e3e; }
+.dm-rkv-stage .rkv-f3 { background: #d32f2f; } .dm-rkv-stage .rkv-f4 { background: #1e5bd8; } .dm-rkv-stage .rkv-f5 { background: #f2d22e; }

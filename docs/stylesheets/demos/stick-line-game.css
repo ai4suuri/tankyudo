@@ -1,0 +1,4 @@
+.dm-slv .slv-cell { cursor: default; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.dm-slv .slv-cell:not(.slv-used) { opacity: 0.85; }
+.dm-slv .dm-slv-ghost { box-shadow: inset 0 0 0 3px var(--md-accent-fg-color); }
+.dm-slv .dm-slv-bad { box-shadow: inset 0 0 0 3px #c0392b; }

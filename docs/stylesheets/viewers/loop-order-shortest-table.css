@@ -1,0 +1,21 @@
+.lot-viewer { max-width: 600px; margin: 0 auto; }
+.lot-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; margin-bottom: .3rem; }
+.lot-stage { height: 290px; background: var(--md-code-bg-color); border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.lot-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.lot-wrap.lot-wide { flex-direction: row; gap: 16px; }
+.lot-wrap:not(.lot-wide) .lot-graph { max-height: 150px; }
+.lot-hint { min-height: 2.6em; max-width: 440px; font-size: .75rem; line-height: 1.3em; margin: .4rem 0; }
+.vw-controls .vw-row { display: flex; flex-wrap: nowrap; gap: 6px; margin-bottom: 6px; max-width: 440px; }
+.lot-viewer .vw-btn { font: inherit; font-size: .75rem; padding: .25em .7em; border: 1px solid var(--md-default-fg-color--light, var(--md-default-fg-color)); background: var(--md-default-bg-color); color: var(--md-default-fg-color); border-radius: 4px; cursor: pointer; }
+.lot-viewer .vw-btn:focus-visible, .lot-node:focus-visible { outline: 2px solid var(--md-accent-fg-color); }
+.lot-edge { stroke: var(--md-default-fg-color); stroke-width: 1.4; }
+.lot-arrowhead { fill: var(--md-default-fg-color); }
+.lot-w { font-size: 9px; fill: var(--md-accent-fg-color); text-anchor: middle; }
+.lot-node { cursor: pointer; outline: none; }
+.lot-node circle { fill: var(--md-default-bg-color); stroke: var(--md-default-fg-color); stroke-width: 1.5; }
+.lot-node text { font-size: 11px; text-anchor: middle; fill: var(--md-default-fg-color); pointer-events: none; }
+.lot-node.lot-sel circle { fill: var(--md-accent-fg-color); }
+.lot-table { border-collapse: collapse; font-size: .7rem; font-variant-numeric: tabular-nums; margin: 0 !important; }
+.lot-table th, .lot-table td { border: 1px solid var(--md-default-fg-color--lighter, #8884); padding: 1px 5px; min-width: 1.6em; text-align: center; }
+.lot-table th { opacity: .7; font-weight: normal; }
+.lot-table td.lot-bad { outline: 2px solid var(--md-accent-fg-color); outline-offset: -2px; }

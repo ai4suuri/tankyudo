@@ -1,0 +1,10 @@
+.rkv .vw-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .8rem; }
+.rkv .vw-hint { max-width: 440px; font-size: .75rem; min-height: 2.6em; color: var(--md-default-fg-color); }
+.rkv .vw-row { display: flex; flex-wrap: nowrap; gap: 4px; max-width: 440px; margin: 4px 0; }
+.rkv .vw-btn { font-size: .75rem; padding: 4px 8px; border: 1px solid var(--md-default-fg-color); background: var(--md-code-bg-color); color: var(--md-default-fg-color); border-radius: 4px; cursor: pointer; }
+.rkv .vw-btn:focus { outline: 2px solid var(--md-accent-fg-color); }
+.rkv-stage { height: 220px; display: flex; align-items: center; justify-content: center; background: #222; border-radius: 6px; }
+.rkv-net { position: relative; }
+.rkv-c { position: absolute; border-radius: 2px; }
+.rkv-f0 { background: #f5f5f5; } .rkv-f1 { background: #ff8c00; } .rkv-f2 { background: #2e9e3e; }
+.rkv-f3 { background: #d32f2f; } .rkv-f4 { background: #1e5bd8; } .rkv-f5 { background: #f2d22e; }

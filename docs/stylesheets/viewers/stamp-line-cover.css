@@ -1,0 +1,20 @@
+.slc .vw-stats { white-space: nowrap; overflow: hidden; }
+.slc-stage { display: flex; align-items: center; justify-content: center; min-height: 120px; }
+.slc-line { display: flex; gap: 0; }
+.slc-cell {
+  width: var(--slc-w, 16px); height: calc(var(--slc-w, 16px) * 1.8); padding: 0;
+  border: 1px solid var(--md-default-fg-color--lighter, #999);
+  background: var(--md-default-bg-color); color: var(--md-default-fg-color);
+  font-size: 9px; cursor: pointer; display: flex; align-items: flex-end; justify-content: center;
+}
+.slc-cell.slc-in-r { background: var(--md-code-bg-color); border-top: 3px solid var(--md-accent-fg-color); border-bottom: 3px solid var(--md-accent-fg-color); }
+.slc-cell.slc-c0 { background: #2f6db5; color: #fff; }
+.slc-cell.slc-c1 { background: #2e8b57; color: #fff; }
+.slc-cell.slc-c2 { background: #b5762f; color: #fff; }
+.slc-cell.slc-c3 { background: #7a4fb0; color: #fff; }
+.slc-cell.slc-bad { background: #c0392b; color: #fff; }
+.slc-cell:focus-visible { outline: 2px solid var(--md-accent-fg-color); }
+.slc-lab { margin-right: 6px; }
+.slc-in { width: 9em; margin-right: 6px; background: var(--md-code-bg-color); color: var(--md-default-fg-color); border: 1px solid var(--md-default-fg-color--lighter, #999); }
+.slc-lv { display: inline-block; min-width: 2em; text-align: center; }
+.dm-slc .slc-cell { cursor: default; }

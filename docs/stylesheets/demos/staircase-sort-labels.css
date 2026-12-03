@@ -1,0 +1,8 @@
+.dm-sl-root { position: relative; height: 100%; min-height: 240px; display: flex; align-items: center; justify-content: center; background: var(--md-code-bg-color); border-radius: 6px; }
+.dm-sl-root .sl-cell, .dm-sl-root .sl-lab { position: absolute; margin: 2px; box-sizing: border-box; border-radius: 4px; font-weight: 600; cursor: default; }
+.dm-sl-root .sl-cell { background: #fdfaf2; color: #222; border: 2px solid #555; }
+.dm-sl-root .sl-cell.sl-bad { background: #f6c6c0; border-color: #c0392b; }
+.dm-sl-root .sl-lab { color: #fff; }
+.dm-sl-root .sl-a { background: #2e6db4; }
+.dm-sl-root .sl-d { background: #b4642e; }
+.dm-sl-root .dm-sl-hl { box-shadow: 0 0 0 3px #e0b000; }

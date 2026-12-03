@@ -1,0 +1,14 @@
+.wst-root { max-width: 600px; margin: 0 auto; }
+.wst-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.75rem; min-height: 1.5em; }
+.wst-stage { position: relative; width: 100%; height: 280px; background: var(--md-code-bg-color); border-radius: 6px; overflow: hidden; }
+.wst-svg { display: block; }
+.wst-edge { stroke: var(--md-default-fg-color); stroke-width: 2; opacity: 0.6; }
+.wst-node { cursor: pointer; outline: none; }
+.wst-node circle { fill: var(--md-default-bg-color); stroke: var(--md-accent-fg-color); stroke-width: 2.5; }
+.wst-node text { fill: var(--md-default-fg-color); font-size: 15px; font-weight: bold; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.wst-node:hover circle, .wst-node:focus circle { stroke-width: 4; }
+.wst-node.wst-bad circle { fill: #c62828; stroke: #8e0000; }
+.wst-node.wst-bad text { fill: #fff; }
+.wst-hint { font-size: 0.75rem; min-height: 2.8em; max-width: 440px; margin: 0.4em 0; }
+.wst-root .vw-row { display: flex; flex-wrap: nowrap; gap: 0.4em; margin-bottom: 0.4em; }
+.wst-root .vw-btn { font-size: 0.75rem; padding: 0.3em 0.6em; }

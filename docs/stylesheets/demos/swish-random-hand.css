@@ -1,0 +1,5 @@
+.dm-sw-stage { display: flex; justify-content: center; align-items: center; height: 100%; min-height: 240px; padding: 8px; background: var(--md-code-bg-color); border-radius: 6px; }
+.dm-sw-card { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(4, 58px); gap: 3px; padding: 4px; border: 2px solid var(--md-default-fg-color--light, var(--md-default-fg-color)); border-radius: 6px; background: var(--md-default-bg-color); }
+.dm-sw-cell { display: flex; flex-direction: column; justify-content: center; align-items: center; border: 1px solid var(--md-default-fg-color--lightest, #ccc); border-radius: 3px; font-size: 15px; line-height: 1.2; color: var(--md-default-fg-color); }
+.dm-sw-A { color: #d9480f; } .dm-sw-B { color: #1971c2; } .dm-sw-C { color: #2f9e44; }
+@media (max-width: 480px) { .dm-sw-card { grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(4, 46px); } }

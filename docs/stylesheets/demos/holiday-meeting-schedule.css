@@ -1,0 +1,3 @@
+.dm-hm-cell { cursor: default; box-sizing: border-box; }
+.dm-hm-try { background: transparent; border: 2px dashed #c0392b; }
+.dm-hm-win { box-shadow: inset 0 0 0 2px var(--md-accent-fg-color); }

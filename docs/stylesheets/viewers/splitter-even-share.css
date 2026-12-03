@@ -1,0 +1,22 @@
+.spl-viewer { max-width: 600px; margin: 0 auto; }
+.spl-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.spl-stage { width: 100%; height: 290px; background: var(--md-code-bg-color); border-radius: 6px; overflow: hidden; }
+.spl-stage svg { display: block; }
+.spl-hint { max-width: 440px; min-height: 2.8em; font-size: .8rem; line-height: 1.4em; }
+.spl-edge { fill: none; stroke: var(--md-default-fg-color); stroke-width: 1.6; opacity: .75; }
+.spl-inlet { stroke: var(--md-accent-fg-color); opacity: 1; }
+.spl-arrhead { fill: var(--md-default-fg-color); }
+.spl-flow { font-size: 12px; fill: var(--md-default-fg-color); font-variant-numeric: tabular-nums; }
+.spl-exit { fill: var(--md-default-bg-color); stroke: var(--md-default-fg-color); stroke-width: 1.4; }
+.spl-exitno { font-size: 11px; fill: var(--md-default-fg-color); }
+.spl-node { cursor: pointer; }
+.spl-node circle { fill: #2f5d8a; stroke: var(--md-default-fg-color); stroke-width: 1.2; }
+.spl-node text { fill: #fff; font-weight: bold; font-size: 14px; pointer-events: none; }
+.spl-node.spl-on circle { stroke: var(--md-accent-fg-color); stroke-width: 4; }
+.spl-node.spl-bad circle { fill: #a83232; }
+.spl-node:focus { outline: none; }
+.spl-node:focus circle { stroke-dasharray: 3 2; }
+.spl-sel { display: inline-block; min-width: 6em; text-align: center; }
+.spl-out { min-width: 11.5em; }
+.spl-viewer .vw-row { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; max-width: 440px; margin-top: 4px; }
+@media (max-width: 420px) { .spl-out { min-width: 0; font-size: .75rem; } .spl-stats { font-size: .8rem; } }

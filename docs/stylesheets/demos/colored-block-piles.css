@@ -1,0 +1,3 @@
+.dm-cbp-stage { height: 260px; }
+.dm-cbp-stage .cbp-cell, .dm-cbp-stage .cbp-cell:hover { cursor: default; }
+.dm-cbp-stage .cbp-hidden { visibility: hidden; }

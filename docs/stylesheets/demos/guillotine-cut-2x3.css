@@ -1,0 +1,7 @@
+.dm-gc-stage { height: 100%; min-height: 240px; display: flex; align-items: center; justify-content: center; }
+.dm-gc-stage .gc-board { position: relative; background: var(--md-code-bg-color); }
+.dm-gc-stage .gc-piece { position: absolute; box-sizing: border-box; border: 2px solid var(--md-default-fg-color);
+  background: var(--md-default-bg-color); }
+.dm-gc-stage .gc-piece.gc-good { background: var(--md-accent-fg-color); opacity: .75; }
+.dm-gc-line { position: absolute; background: #1e6fd9; }
+.dm-gc-line.dm-gc-bad { background: #d33; }

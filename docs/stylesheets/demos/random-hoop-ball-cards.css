@@ -1,0 +1,4 @@
+.dm-rhb { background: var(--md-code-bg-color); padding: 10px; border-radius: 6px; box-sizing: border-box; }
+.dm-rhb-row { display: flex; flex-wrap: wrap; gap: 8px; min-height: 80px; align-content: flex-start; }
+.dm-rhb .rhb-card { cursor: default; }
+.dm-rhb .rhb-sum { margin-top: 10px; }

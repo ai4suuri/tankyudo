@@ -1,0 +1,4 @@
+.dm-scs-stage { height: 260px; }
+.dm-scs-row { display: flex; gap: 4px; height: 40px; }
+.dm-scs-row .dm-scs-tile { width: 34px; height: 34px; font-size: 18px; }
+.dm-scs-stage .scs-cell, .dm-scs-stage .scs-board { cursor: default; }

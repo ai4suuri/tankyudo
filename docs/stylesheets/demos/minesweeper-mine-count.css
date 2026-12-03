@@ -1,0 +1,2 @@
+.dm-msc-grid { grid-template-columns: repeat(3, var(--msc-s)); }
+.dm-msc-grid .msc-cell { cursor: default; }

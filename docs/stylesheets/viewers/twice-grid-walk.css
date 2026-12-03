@@ -1,0 +1,17 @@
+.tgw { max-width: 600px; margin: 0 auto; }
+.tgw .vw-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .8rem; color: var(--md-default-fg-color); }
+.tgw .vw-stage, .tgw-stage { height: 280px; display: flex; align-items: center; justify-content: center; background: var(--md-code-bg-color); border-radius: 6px; }
+.tgw .vw-hint { font-size: .75rem; min-height: 2.6em; max-width: 440px; margin: .3em auto; color: var(--md-default-fg-color--light); }
+.tgw .vw-row { display: flex; gap: .5em; justify-content: center; flex-wrap: nowrap; margin: .25em 0; font-size: .75rem; }
+.tgw .vw-btn { border: 1px solid var(--md-default-fg-color--lighter); background: var(--md-default-bg-color); color: var(--md-default-fg-color); border-radius: 4px; padding: .15em .6em; cursor: pointer; }
+.tgw .vw-btn:focus-visible { outline: 2px solid var(--md-accent-fg-color); }
+.tgw-val { display: inline-block; width: 1.4em; text-align: center; }
+.tgw-grid { display: grid; gap: 3px; }
+.tgw-cell { border: 1px solid #555; border-radius: 4px; font-size: 1rem; font-weight: bold; padding: 0; background: #f4f4f4; color: #222; cursor: default; }
+.tgw-k1 { background: #c9dcf5; }
+.tgw-k2, .tgw-k3 { background: #6a86b0; color: #fff; }
+.tgw-full { background: #3a4a63; color: #fff; }
+.tgw-here { box-shadow: inset 0 0 0 3px #e0a020; }
+.tgw-legal { outline: 3px solid #2aa060; outline-offset: -3px; cursor: pointer; }
+.tgw-legal:focus-visible { outline-color: #e0a020; }
+.dm-tgw-blocked { box-shadow: inset 0 0 0 3px #d03030; }

@@ -1,0 +1,16 @@
+.dsw-viewer { max-width: 600px; margin: 0 auto; }
+.dsw-viewer .vw-stats { white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums; }
+.dsw-viewer .vw-hint { min-height: 2.8em; max-width: 440px; font-size: .8rem; color: var(--md-default-fg-color--light, var(--md-default-fg-color)); }
+.dsw-stage { width: 100%; height: 300px; background: var(--md-code-bg-color); border-radius: 6px; }
+.dsw-table { fill: #6b4a2b; }
+.dsw-order { fill: var(--md-default-fg-color); font-weight: 700; font-size: 16px; }
+.dsw-drink { stroke: #fff; stroke-width: 2; }
+.dsw-drink.dsw-wrong { stroke: #e03030; stroke-width: 3; stroke-dasharray: 4 2; }
+.dsw-dl { fill: #fff; font-weight: 700; font-size: 14px; pointer-events: none; }
+.dsw-sw { cursor: pointer; }
+.dsw-sw circle { fill: var(--md-default-bg-color); stroke: var(--md-accent-fg-color); stroke-width: 2; }
+.dsw-sw text { fill: var(--md-default-fg-color); font-size: 12px; pointer-events: none; }
+.dsw-sw:hover circle, .dsw-sw:focus circle { fill: var(--md-accent-fg-color); }
+.dsw-sw:focus { outline: none; }
+.dsw-viewer .vw-row { display: flex; gap: .5em; flex-wrap: nowrap; margin-top: .4em; max-width: 440px; }
+.dsw-select { font: inherit; color: var(--md-default-fg-color); background: var(--md-default-bg-color); }

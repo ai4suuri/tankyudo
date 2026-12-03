@@ -1,0 +1,16 @@
+.dg-root { max-width: 600px; }
+.dg-root .vw-stats { white-space: nowrap; overflow: hidden; font-size: .8rem; }
+.dg-root .vw-stage { height: 320px; display: flex; align-items: center; justify-content: center; }
+.dg-board { display: grid; gap: 2px; padding: 3px; background: var(--md-default-fg-color); }
+.dg-cell { background: var(--md-code-bg-color); cursor: pointer; }
+.dg-cell:focus { outline: 2px solid var(--md-accent-fg-color); }
+.dg-p0 { background: #2f6fd0; }
+.dg-p1 { background: #d0632f; }
+.dg-root .vw-hint { min-height: 2.8em; max-width: 440px; font-size: .75rem; }
+.dg-root .vw-row { display: flex; gap: 4px; align-items: center; max-width: 440px; margin: 4px 0; flex-wrap: nowrap; }
+.dg-root .vw-btn { font-size: .75rem; padding: 2px 8px; color: var(--md-default-fg-color); background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color); border-radius: 4px; cursor: pointer; }
+.dg-root .vw-swap { display: inline-grid; }
+.dg-root .vw-swap span { grid-area: 1/1; }
+.dg-root .vw-swap[data-mode="v"] span:last-child, .dg-root .vw-swap[data-mode="h"] span:first-child { visibility: hidden; }
+.dm-dg-board .dg-cell { cursor: default; }
+.dm-dg-x { outline: 3px dashed var(--md-accent-fg-color); outline-offset: -3px; }

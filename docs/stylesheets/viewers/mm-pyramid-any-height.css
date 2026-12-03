@@ -1,0 +1,11 @@
+.mmv-root { max-width: 600px; }
+.mmv-root .vw-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .8rem; }
+.mmv-root .vw-stats.mmv-good { color: var(--md-accent-fg-color); }
+.mmv-stage { height: 320px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; background: var(--md-code-bg-color); border-radius: 8px; }
+.mmv-line { display: flex; gap: 6px; justify-content: center; }
+.mmv-c { border-radius: 50%; border: 2px solid rgba(0,0,0,.25); padding: 0; cursor: pointer; }
+.mmv-c.mmv-eaten { background: transparent; border: 2px dashed var(--md-default-fg-color); opacity: .35; }
+.mmv-c:focus-visible { outline: 3px solid var(--md-accent-fg-color); }
+.mmv-root .vw-hint { min-height: 2.6em; font-size: .8rem; max-width: 440px; }
+.mmv-n { display: inline-block; min-width: 6em; text-align: center; }
+.dm-mmv-stage .mmv-c { cursor: default; }

@@ -1,0 +1,16 @@
+.tc-root .vw-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tc-root .vw-hint { min-height: 2.6em; max-width: 440px; }
+.tc-stage { background: var(--md-code-bg-color); border-radius: 6px; height: 260px; }
+.tc-stage svg { display: block; }
+.tc-head { fill: var(--md-default-fg-color); font-size: 14px; font-weight: bold; }
+.tc-chain { stroke: var(--md-default-fg-color); stroke-width: 3; opacity: .5; }
+.tc-match { stroke: var(--md-accent-fg-color); stroke-width: 2.5; }
+.tc-node { cursor: pointer; outline: none; }
+.tc-node circle { fill: var(--md-default-bg-color); stroke: var(--md-default-fg-color); stroke-width: 2; }
+.tc-node text { fill: var(--md-default-fg-color); font-size: 13px; }
+.tc-node:hover circle, .tc-node:focus circle { stroke: var(--md-accent-fg-color); stroke-width: 3; }
+.tc-node.tc-sel circle { fill: var(--md-accent-fg-color); }
+.tc-node.tc-fixed circle { stroke-width: 4; }
+.tc-rank { fill: var(--md-accent-fg-color) !important; font-weight: bold; }
+.tc-lab { display: inline-block; min-width: 3.2em; text-align: center; }
+.tc-root .vw-row { max-width: 440px; display: flex; flex-wrap: nowrap; gap: 4px; align-items: center; }

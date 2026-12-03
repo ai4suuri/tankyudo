@@ -1,0 +1,8 @@
+.mgv-root .vw-stats { white-space: nowrap; overflow: hidden; }
+.mgv-root .vw-hint { min-height: 2.8em; max-width: 440px; font-size: .8rem; }
+.mgv-stage { height: 220px; display: flex; align-items: flex-end; justify-content: center; background: var(--md-code-bg-color); border-radius: 6px; padding: 10px; box-sizing: border-box; }
+.mgv-shelf { display: flex; align-items: flex-end; gap: 6px; border-bottom: 4px solid var(--md-default-fg-color); padding: 0 6px; }
+.mgv-mag { border: 2px solid var(--md-default-fg-color); background: var(--md-default-bg-color); color: var(--md-default-fg-color); font-weight: bold; font-size: 1rem; border-radius: 3px 3px 0 0; cursor: pointer; display: flex; align-items: flex-start; justify-content: center; padding-top: 6px; }
+.mgv-mag.mgv-marked { background: #c0392b; color: #fff; }
+.mgv-mag.mgv-sel { outline: 3px solid var(--md-accent-fg-color); outline-offset: 2px; }
+.mgv-mag:focus-visible { outline: 3px solid var(--md-accent-fg-color); }

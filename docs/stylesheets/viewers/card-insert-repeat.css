@@ -1,0 +1,16 @@
+.cir-root { max-width: 600px; margin: 0 auto; }
+.cir-root .vw-stats { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.cir-stage { height: 300px; background: var(--md-code-bg-color); border-radius: 6px; padding: 10px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+.cir-cards { display: flex; justify-content: center; gap: 6px; height: 90px; align-items: center; }
+.cir-card { border: 2px solid var(--md-default-fg-color); border-radius: 5px; padding: 0; color: #fff; font: inherit; font-weight: bold; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.cir-card:disabled { cursor: default; opacity: 1; }
+.cir-red { background: #c0392b; }
+.cir-black { background: #222; }
+.cir-last { outline: 3px solid var(--md-accent-fg-color); outline-offset: 2px; }
+.cir-card:focus-visible { outline: 3px solid var(--md-accent-fg-color); }
+.cir-hist { font-family: monospace; font-size: 0.75rem; color: var(--md-default-fg-color); }
+.cir-hhead { opacity: 0.7; margin-bottom: 2px; }
+.cir-hline { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.5; }
+.cir-root .vw-hint { min-height: 2.8em; max-width: 440px; margin: 6px auto; font-size: 0.8rem; }
+.cir-root .vw-row { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 4px 0; }
+.cir-mlab { min-width: 6em; text-align: center; font-variant-numeric: tabular-nums; }

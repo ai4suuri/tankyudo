@@ -1,0 +1,3 @@
+.dm-av3-stage { height: 300px; }
+.dm-av3-stage .av3-room { cursor: default; }
+.dm-av3-used { stroke: var(--md-accent-fg-color); stroke-width: 6; stroke-dasharray: none; opacity: 1; }

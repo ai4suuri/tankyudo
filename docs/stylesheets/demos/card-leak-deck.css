@@ -1,0 +1,2 @@
+.dm-cld-stage { height: 300px; background: var(--md-code-bg-color); border-radius: 6px; }
+.dm-cld-stage canvas { display: block; }
